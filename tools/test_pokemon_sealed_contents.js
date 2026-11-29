@@ -19,6 +19,12 @@ ok('set named in the pack line', () => {
   assert.deepStrictEqual(C.packLine('9 Pokémon TCG booster packs'), { n: 9, set: '' });
   assert.strictEqual(C.packLine('2 cards featuring an evolution line and 1 booster pack'), null);
 });
+ok('30th Celebration ETB: "(cards vary by pack)" packs kept, "foil promo featuring" is a promo', () => {
+  const c = C.parseContents(ul('10 Pokémon TCG: 30th Celebration booster packs (cards vary by pack)', '1 full-art foil promo featuring Nidorina', '16 Pokémon TCG Energy cards'));
+  assert.deepStrictEqual(c.packs, [{ n: 10, set: '30th Celebration' }]);
+  assert.deepStrictEqual(c.promos.map((p) => p.names), [['Nidorina']]);
+  assert.deepStrictEqual(c.items, [['energy', 16]]);
+});
 ok('pack count written in a sentence', () => {
   const c = C.parseContents('Blurb.<br>Each half booster box contains 18 booster packs. (Each pack contains 10 random cards.)');
   assert.deepStrictEqual(c.packs, [{ n: 18, set: '' }]);

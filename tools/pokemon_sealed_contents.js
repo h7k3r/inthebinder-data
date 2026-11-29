@@ -52,7 +52,8 @@ function packLine(line) {
   return { n: countOf(m[1]), set };
 }
 
-const PROMO = /\b(?:promo(?:tional)?\s+cards?|foil\s+(?:promo\s+)?cards?|full-art\s+(?:foil\s+)?(?:promo\s+)?cards?)\b/i;
+// "1 foil promo card featuring X", "1 full-art foil promo featuring X", "2 foil cards featuring X"...
+const PROMO = /\b(?:promo(?:tional)?\s+cards?|foil\s+(?:promo\s+)?cards?|full-art\s+(?:foil\s+)?(?:promo\s+)?cards?|(?:foil|full-art|etched)\s+promos?\s+featuring)\b/i;
 
 /** "featuring Mega Lucario ex and Riolu" -> ['Mega Lucario ex', 'Riolu']. */
 function featured(line) {
@@ -88,7 +89,9 @@ function parseContents(text) {
   for (const raw of all) {
     const bullet = /^[•\-*·]/.test(raw);
     const line = raw.replace(/^[•\-*·]\s*/, '').trim();
-    if (!line || line.length > 160 || ABOUT_PACKS.test(line)) continue;
+    // "10 Pokémon TCG: 30th Celebration booster packs (cards vary by pack)" lists packs;
+    // only a line about the packs themselves ("Each pack contains...") is skipped.
+    if (!line || line.length > 160 || (ABOUT_PACKS.test(line) && !packLine(line))) continue;
     const n = countOf(line);
     // Outside a list only a line starting with a figure lists something ("9 booster packs");
     // "A Legendary Storm Is Stirring!" is the set's tagline.
