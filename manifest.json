@@ -1,38 +1,38 @@
 {
   "format": 1,
-  "version": "2026-11-18T08:40:48Z",
+  "version": "2026-12-01T02:10:16Z",
   "sets": 181,
   "cards": 20935,
   "source": "github.com/PokemonTCG/pokemon-tcg-data@8b4e387930ead7be6595b4d4c59b7ba7a3a79f08 + extra_sets/mcd23.json + extra_sets/mcd24.json + extra_sets/me55.json + extra_sets/me55c.json + extra_sets/mee.json + extra_sets/mep.json + auto 2026-11-06 (me6) + auto 2026-11-18 (mep)",
   "db": {
-    "path": "v/2026-11-18T08-40-48Z/pokecard.db",
-    "sha256": "6bee1e1c132bfc1efbc541196096f75b7bae9b92db850e3a9a567dbb7fdc57bc",
+    "path": "v/2026-12-01T02-10-16Z/pokecard.db",
+    "sha256": "69329adca939bdfa7578198e09357ab225fee324acbeaaa8b9dd36f0078b7896",
     "bytes": 10346496
   },
   "vision": {
     "embedder_sha": "bcf1b9fc23a2",
     "dim": 512,
-    "count": 32598,
+    "count": 32711,
     "index": {
-      "path": "v/2026-11-18T08-40-48Z/index.bin",
-      "sha256": "3127f50b111ddbeaabbe6e48c59cb909a834a8771a23898d88aeae8cc7707440",
-      "bytes": 16690176
+      "path": "v/2026-12-01T02-10-16Z/index.bin",
+      "sha256": "b346951da18d574484c8fd8e5818ab875a23f240e9f4a3551dbfaf0bc3b29469",
+      "bytes": 16748032
     },
     "scale": {
-      "path": "v/2026-11-18T08-40-48Z/index_scale.bin",
-      "sha256": "a4be77bfa4a58d4514c39171b1c1bc1958e2be3fa274f7e13aa2d35b4229c6ba",
-      "bytes": 130392
+      "path": "v/2026-12-01T02-10-16Z/index_scale.bin",
+      "sha256": "4c83f851660d88a9abfe0526aa6c54cef4c7569c9f2b50ca10068a971c12dcc6",
+      "bytes": 130844
     },
     "ids": {
-      "path": "v/2026-11-18T08-40-48Z/index_ids.json",
-      "sha256": "b402603ba67c9147343e4dc6af911e868c49c197b327be2aa3bcc1b52fb1b156",
-      "bytes": 384969
+      "path": "v/2026-12-01T02-10-16Z/index_ids.json",
+      "sha256": "85ff7156d6e4dc61d2bcbd6506729b0aeda0370509d7f32fd6548644fafef8dd",
+      "bytes": 386325
     }
   },
   "i18n": {
-    "path": "v/2026-11-18T08-40-48Z/pokecard_i18n.db",
-    "sha256": "9bf001463f6c608d10af36fbccf50e2077f6ea332981e8275a7281a02ac123a3",
-    "bytes": 7376896
+    "path": "v/2026-12-01T02-10-16Z/pokecard_i18n.db",
+    "sha256": "27804bdab3062f2f96fa6ed075210bda477fb40533dc2b206135273f54b453bd",
+    "bytes": 7421952
   },
   "news": [
     {
@@ -40,6 +40,12 @@
       "name": "Delta Reign",
       "lang": "en",
       "release": "2026-11-06"
+    },
+    {
+      "id": "ja:M7",
+      "name": "Aura Seeker",
+      "lang": "ja",
+      "release": "2026-11-27"
     }
   ]
 }
