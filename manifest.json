@@ -1,38 +1,38 @@
 {
   "format": 1,
-  "version": "2026-12-02T02:14:19Z",
+  "version": "2026-12-02T11:49:29Z",
   "sets": 181,
   "cards": 20935,
   "source": "github.com/PokemonTCG/pokemon-tcg-data@8b4e387930ead7be6595b4d4c59b7ba7a3a79f08 + extra_sets/mcd23.json + extra_sets/mcd24.json + extra_sets/me55.json + extra_sets/me55c.json + extra_sets/mee.json + extra_sets/mep.json + auto 2026-11-06 (me6) + auto 2026-11-18 (mep)",
   "db": {
-    "path": "v/2026-12-02T02-14-19Z/pokecard.db",
-    "sha256": "f12e6a2043866452bc5c81688673bd1fb9d6ac57d5f12325c523949dd3a712c1",
+    "path": "v/2026-12-02T11-49-29Z/pokecard.db",
+    "sha256": "b42f68597a1ec89d44f3d0ef61fb7426b27048805a3669663b9b15f0ca7da8d7",
     "bytes": 10346496
   },
   "vision": {
     "embedder_sha": "bcf1b9fc23a2",
     "dim": 512,
-    "count": 32850,
+    "count": 38261,
     "index": {
-      "path": "v/2026-12-02T02-14-19Z/index.bin",
-      "sha256": "88a9650b7acc1946bc54f6c7699678a017870c874b25a8fac76b8fbb66d3f4a9",
-      "bytes": 16819200
+      "path": "v/2026-12-02T11-49-29Z/index.bin",
+      "sha256": "cc287d483b36b539d02161d07926fd63108bede64c5f2ceef0255100dfd2ced7",
+      "bytes": 19589632
     },
     "scale": {
-      "path": "v/2026-12-02T02-14-19Z/index_scale.bin",
-      "sha256": "d872ec09759a6a3a1442922e36a86ad1dc6761007da9d1c20512031b0a9a2e57",
-      "bytes": 131400
+      "path": "v/2026-12-02T11-49-29Z/index_scale.bin",
+      "sha256": "054274d7f3fc93ebaf8df9d5a9fdf976176c2fa14c90130a4b0ffadc25adb9e6",
+      "bytes": 153044
     },
     "ids": {
-      "path": "v/2026-12-02T02-14-19Z/index_ids.json",
-      "sha256": "8a4fff3fc9421d9fd4748f33dbcf8ec65c64d05435776de5ce3bfe8b729177c5",
-      "bytes": 388131
+      "path": "v/2026-12-02T11-49-29Z/index_ids.json",
+      "sha256": "e687166dfe918ea3151804dd5a95b2b7ec4883b4b4a44d65c0a3786eb4730f94",
+      "bytes": 460532
     }
   },
   "i18n": {
-    "path": "v/2026-12-02T02-14-19Z/pokecard_i18n.db",
-    "sha256": "3be8fd7389d703649adb06e2d1b4fd78ce66e5ac3c0051069245a68f8120c29e",
-    "bytes": 8130560
+    "path": "v/2026-12-02T11-49-29Z/pokecard_i18n.db",
+    "sha256": "dc1466dfd27fc91e4f882889c82f34a81cc24a6e9a893667e4de10b7efcd3307",
+    "bytes": 11907072
   },
   "news": [
     {

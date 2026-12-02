@@ -1,3 +1,3 @@
 ﻿Signed card-data feed for In the Binder (tools/update_sets.ps1 in binder-tcg). Phones verify manifest.sig before using anything here.
 
-Latest: 2026-12-02T02:14:19Z - zh-tw:SV11B, zh-tw:SV11W, zh-tw:M1S, zh-tw:M1L, zh-tw:M2, zh-tw:M2a, zh-tw:M3, zh-tw:M4, zh-tw:M5, zh-tw:M6, zh-tw:M6a, zh-tw:MF, zh-tw:M7
+Latest: 2026-12-02T11:38:41Z - ja:S-P, ja:SM-P, ja:XY-P, ja:BW-P, ko:SV6a, ko:SV7, ko:SVK, ko:SVLN, ko:SVLS, ko:SV7a, ko:SV8, ko:SV8a, ko:SV9, ko:SV9a, ko:SV10, ko:SV11B, ko:SV11W, ko:M1L, ko:M1S, ko:M2, ko:M2a, ko:M3, ko:M4, ko:M5, ko:M6, ko:M6a
