@@ -147,6 +147,26 @@ jobs:
           POKEMONTCG_API_KEY: ${{ secrets.POKEMONTCG_API_KEY }}
         run: node tools/build_pokemon_prices.js --out out
 
+      # Japanese card prices (tools/build_pokemon_ja_prices.js, 3 Dec 2026):
+      # TCGplayer's market price for each Japanese card the app lists, joined
+      # by set and printed number to the cards in pokecard_i18n.db (the cards
+      # branch). Phones read pokemon-ja/<set>.json. A failure keeps
+      # yesterday's files (phones use them up to a week old).
+      - name: Japanese prices checks
+        id: jatest
+        continue-on-error: true
+        run: node tools/test_pokemon_ja_prices.js
+
+      - name: Japanese prices
+        if: steps.jatest.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          CARDS="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/cards"
+          DB_PATH=$(curl -fsSL "$CARDS/manifest.json" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).i18n.path))")
+          curl -fsSL "$CARDS/$DB_PATH" -o /tmp/pokecard_i18n.db
+          node tools/build_pokemon_ja_prices.js --db /tmp/pokecard_i18n.db --out out
+
       # "Hot today" on the app's Home: the biggest price risers since the
       # last run (tools/build_pokemon_hot.js -> pokemon/hot.json). Keeps a
       # snapshot of today's prices on the data branch for tomorrow's run.
