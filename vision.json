@@ -148,5 +148,45 @@
     }
   },
   "embedder_sha": "bcf1b9fc23a2",
-  "dim": 512
+  "dim": 512,
+  "sealed": {
+    "built_at": "2026-12-04T10:31:59.647Z",
+    "bin": {
+      "url": "https://github.com/h7k3r/inthebinder-data/releases/download/vision-20261204/pokemon-sealed-vision.bin",
+      "bytes": 5859328,
+      "sha256": "7f3fe11e1aa474dc63c241b434931432d5b6b69ab1d5bd8125a763131430a822"
+    },
+    "scale": {
+      "url": "https://github.com/h7k3r/inthebinder-data/releases/download/vision-20261204/pokemon-sealed-vision.scale",
+      "bytes": 45776,
+      "sha256": "a6cc169bbce4a7c6f50fb775796510732199f5fa55afc6ace2347a945dba0712"
+    },
+    "ids": {
+      "url": "https://github.com/h7k3r/inthebinder-data/releases/download/vision-20261204/pokemon-sealed-vision.ids.json",
+      "bytes": 91060,
+      "sha256": "51eceb126b16ec847df6f85ab6659f54bd52f18b40c08b2c786781e1f79d5280"
+    },
+    "count": 11444,
+    "products": 5722,
+    "eval": {
+      "tin": {
+        "n": 300,
+        "top1": 0.9666666666666667,
+        "top5": 0.9966666666666667
+      },
+      "other": {
+        "n": 300,
+        "top1": 0.94,
+        "top5": 0.9833333333333333
+      },
+      "right_score_p10_p50": [
+        0.675548505783081,
+        0.7873835861682892
+      ],
+      "wrong_score_p50_p90": [
+        0.6780730187892914,
+        0.8770861625671387
+      ]
+    }
+  }
 }
