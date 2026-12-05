@@ -1,0 +1,162 @@
+{
+ "format": 1,
+ "updated": "2026-12-05T15:44:13.112Z",
+ "games": {
+  "op": {
+   "key": "op",
+   "name": "One Piece Card Game",
+   "built_at": "2026-11-30T19:21:06Z",
+   "sets": 89,
+   "cards": 7308,
+   "slots": 7328,
+   "sealed": 712,
+   "db": {
+    "file": "op.db",
+    "bytes": 2166784,
+    "sha256": "e608ea3b76c621d4f06f82be6d9ea8eb7f34a2329a34400ac8cc93a50307ed49",
+    "url": "https://github.com/h7k3r/inthebinder-data/releases/download/catalog-20261130/op.db"
+   },
+   "prices": {
+    "file": "op-prices.json",
+    "bytes": 159275,
+    "day": "2026-12-05",
+    "count": 7861
+   },
+   "web": {
+    "file": "op-web.json",
+    "bytes": 793921
+   },
+   "seconds": 22
+  },
+  "lorcana": {
+   "key": "lorcana",
+   "name": "Disney Lorcana",
+   "built_at": "2026-11-30T19:21:11Z",
+   "sets": 20,
+   "cards": 3625,
+   "slots": 6477,
+   "sealed": 368,
+   "db": {
+    "file": "lorcana.db",
+    "bytes": 1896448,
+    "sha256": "8275f2c00a5967fc25bb097b7d79ebf783c97efc3f9879a03cd916fa4df5bc00",
+    "url": "https://github.com/h7k3r/inthebinder-data/releases/download/catalog-20261130/lorcana.db"
+   },
+   "prices": {
+    "file": "lorcana-prices.json",
+    "bytes": 150440,
+    "day": "2026-12-05",
+    "count": 6821
+   },
+   "web": {
+    "file": "lorcana-web.json",
+    "bytes": 594095
+   },
+   "seconds": 5
+  },
+  "dbsfw": {
+   "key": "dbsfw",
+   "name": "Dragon Ball Super Fusion World",
+   "built_at": "2026-11-30T19:21:25Z",
+   "sets": 52,
+   "cards": 4374,
+   "slots": 4443,
+   "sealed": 193,
+   "db": {
+    "file": "dbsfw.db",
+    "bytes": 1429504,
+    "sha256": "50f1392c6870fc5ef37a232fc7712b57cb2d865c82c6732bfbf0506ac835d642",
+    "url": "https://github.com/h7k3r/inthebinder-data/releases/download/catalog-20261130/dbsfw.db"
+   },
+   "prices": {
+    "file": "dbsfw-prices.json",
+    "bytes": 100914,
+    "day": "2026-12-05",
+    "count": 4566
+   },
+   "web": {
+    "file": "dbsfw-web.json",
+    "bytes": 507711
+   },
+   "seconds": 13
+  },
+  "mtg": {
+   "key": "mtg",
+   "name": "Magic: The Gathering",
+   "built_at": "2026-11-30T19:23:18Z",
+   "sets": 455,
+   "cards": 107738,
+   "slots": 158102,
+   "sealed": 13768,
+   "db": {
+    "file": "mtg.db",
+    "bytes": 38739968,
+    "sha256": "57f65f92c4fc21ec72b61053b41206d4d64ab122afad52ba11b9e8a5eecfa543",
+    "url": "https://github.com/h7k3r/inthebinder-data/releases/download/catalog-20261130/mtg.db"
+   },
+   "prices": {
+    "file": "mtg-prices.json",
+    "bytes": 3315767,
+    "day": "2026-12-05",
+    "count": 166641
+   },
+   "web": {
+    "file": "mtg-web.json",
+    "bytes": 12672795
+   },
+   "seconds": 114
+  },
+  "ygo": {
+   "key": "ygo",
+   "name": "Yu-Gi-Oh!",
+   "built_at": "2026-11-30T19:26:01Z",
+   "sets": 659,
+   "cards": 46910,
+   "slots": 60612,
+   "sealed": 1341,
+   "db": {
+    "file": "ygo.db",
+    "bytes": 17424384,
+    "sha256": "6f48567a596d28c0f8c3cbb956b43f0a413abcdb469db8ac0b7cd2f4e17d31c4",
+    "url": "https://github.com/h7k3r/inthebinder-data/releases/download/catalog-20261130/ygo.db"
+   },
+   "prices": {
+    "file": "ygo-prices.json",
+    "bytes": 1549603,
+    "day": "2026-12-05",
+    "count": 61598
+   },
+   "web": {
+    "file": "ygo-web.json",
+    "bytes": 6554784
+   },
+   "seconds": 162
+  },
+  "naruto": {
+   "key": "naruto",
+   "name": "Naruto Card Game",
+   "built_at": "2026-11-30T19:26:02Z",
+   "sets": 1,
+   "cards": 3,
+   "slots": 3,
+   "sealed": 0,
+   "db": {
+    "file": "naruto.db",
+    "bytes": 69632,
+    "sha256": "6da5960c1050131d9eed4bf2b4ef008f7ad4e088065ac15bc7813fc418680696",
+    "url": "https://github.com/h7k3r/inthebinder-data/releases/download/catalog-20261130/naruto.db"
+   },
+   "prices": {
+    "file": "naruto-prices.json",
+    "bytes": 173,
+    "day": "2026-12-05",
+    "count": 3
+   },
+   "web": {
+    "file": "naruto-web.json",
+    "bytes": 708
+   },
+   "seconds": 0
+  }
+ }
+}
