@@ -203,6 +203,9 @@ function promoIndex(promos) {
   return idx;
 }
 
+// 7 Dec 2026: ETBs of special sets TCGplayer has no description for (product id -> packs).
+const KNOWN_ETB_PACKS = { 123741: 10, 173393: 10 }; // Generations, Dragon Majesty
+
 /** A set name as a description writes it -> the group's own name, for finding its booster pack. */
 const setKey = (s) => norm(s).replace(/^pok[eé]mon tcg:?\s*/, '').replace(/^(scarlet & violet|sword & shield|sun & moon|mega evolution)\s*-\s*/, '').replace(/[^a-z0-9& ]/g, ' ').replace(/\s+/g, ' ').trim();
 
@@ -254,6 +257,9 @@ function buildContents({ sealed, promos, promoUsd = new Map(), tpToCard = new Ma
     // main set of those eras holds 8 of the set's packs (special sets - Generations,
     // Dragon Majesty, Hidden Fates... - had other counts, so they are left alone).
     if (!pk.length && lang === 'EN' && type === 'Elite Trainer Box' && own && /^(BW|XY|SM)\b/.test(String(gname))) pk.push([8, own, '']);
+    // Special-set ETBs with no description, counted from the maker's own listing:
+    // Generations (pokemon.com product gallery) and Dragon Majesty both hold 10 packs.
+    if (!pk.length && lang === 'EN' && KNOWN_ETB_PACKS[pid]) pk.push([KNOWN_ETB_PACKS[pid], own, '']);
     const pcBox = /Pokémon Center/.test(type);
     // A box under "Miscellaneous" takes the era of the set its packs come from.
     const packGroup = pk.map((p) => groupOfPack.get(p[1])).find(Boolean);

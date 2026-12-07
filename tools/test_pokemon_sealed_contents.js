@@ -94,7 +94,8 @@ ok('Miscellaneous box with no set named: packs unpriced, promo not guessed', () 
 });
 ok('XY/SM/BW ETB with no description: 8 of its own set\'s packs; special-set ETB left alone', () => {
   assert.deepStrictEqual(items[120697].pk, [[8, 120690, '']]);
-  assert.strictEqual(items[123741], undefined);
+  // Generations is a special set: not the era's 8, but its own listing's 10.
+  assert.deepStrictEqual(items[123741].pk, [[10, 123740, '']]);
 });
 {
   const B = require('./build_pokemon_sealed');
