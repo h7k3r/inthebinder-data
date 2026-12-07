@@ -1,36 +1,1205 @@
 {
-  "v": 1,
-  "updated": "2026-11-22",
-  "about": "How often each rarity turns up in one English booster pack, as 1 in N packs for ANY card of that rarity. Pokemon publishes no odds: these are measured counts (mostly the TCGplayer Authentication Center, thousands of packs per set) or marked est. Read by In the Binder (phone, web, Pro Tracker).",
-  "series": {
-    "me": {
-      "rates": { "Double Rare": 5, "Illustration Rare": 9, "Ultra Rare": 12, "Special Illustration Rare": 80, "Mega Hyper Rare": 1081 },
-      "by": "TCGplayer (Pitch Black)",
-      "est": true,
-      "box": true
-    }
-  },
-  "sets": {
-    "me1": { "rates": { "Double Rare": 5, "Illustration Rare": 9, "Special Illustration Rare": 101, "Mega Hyper Rare": 1260 }, "by": "TCGplayer", "box": true },
-    "me2": { "rates": { "Double Rare": 5, "Illustration Rare": 9, "Special Illustration Rare": 80, "Mega Hyper Rare": 1260 }, "by": "TCGplayer", "box": true },
-    "me2pt5": { "rates": { "Double Rare": 5, "Illustration Rare": 9, "Ultra Rare": 21, "Mega Attack Rare": 29, "Special Illustration Rare": 70, "Mega Hyper Rare": 540 }, "by": "TCGplayer", "box": false, "god": "950-2,000" },
-    "me3": { "rates": { "Double Rare": 5, "Illustration Rare": 9, "Ultra Rare": 12, "Special Illustration Rare": 80, "Mega Hyper Rare": 1000 }, "by": "TCGplayer", "box": true },
-    "me4": { "rates": { "Double Rare": 5, "Illustration Rare": 9, "Ultra Rare": 12, "Special Illustration Rare": 90, "Mega Hyper Rare": 956 }, "by": "TCGplayer", "box": true },
-    "me5": { "rates": { "Double Rare": 5, "Illustration Rare": 9, "Ultra Rare": 12, "Special Illustration Rare": 80, "Mega Hyper Rare": 1081 }, "by": "TCGplayer", "box": true },
-    "me55": { "rates": { "Illustration Rare": 5, "Special Illustration Rare": 21, "Futuristic Rare": 100, "RGB Rare": 3200 }, "by": "TCGplayer", "box": false },
-    "me6": { "rates": { "Double Rare": 5, "Illustration Rare": 9, "Ultra Rare": 12, "Special Illustration Rare": 80, "Mega Hyper Rare": 1081 }, "by": "TCGplayer (Pitch Black)", "est": true, "box": true },
-    "sv1": { "rates": { "Double Rare": 5, "Illustration Rare": 9, "Special Illustration Rare": 32, "Hyper Rare": 54 }, "by": "TCGplayer", "box": true },
-    "sv2": { "rates": { "Special Illustration Rare": 32, "Hyper Rare": 54 }, "by": "TCGplayer", "box": true },
-    "sv3": { "rates": { "Special Illustration Rare": 32, "Hyper Rare": 54 }, "by": "TCGplayer", "box": true },
-    "sv3pt5": { "rates": {}, "by": "", "box": false, "god": "" },
-    "sv4": { "rates": { "Special Illustration Rare": 47, "Hyper Rare": 82 }, "by": "TCGplayer", "box": true },
-    "sv5": { "rates": { "Double Rare": 6, "Illustration Rare": 13, "Ultra Rare": 15, "ACE SPEC Rare": 20, "Special Illustration Rare": 86, "Hyper Rare": 139 }, "by": "TCGplayer", "box": true },
-    "sv6": { "rates": { "Double Rare": 6, "Illustration Rare": 13, "Ultra Rare": 15, "ACE SPEC Rare": 20, "Special Illustration Rare": 86, "Hyper Rare": 146 }, "by": "TCGplayer", "box": true },
-    "sv6pt5": { "rates": { "Special Illustration Rare": 50 }, "by": "community", "est": true, "box": false },
-    "sv7": { "rates": { "Illustration Rare": 13, "Ultra Rare": 17, "Special Illustration Rare": 90, "Hyper Rare": 137 }, "by": "TCGplayer", "box": true },
-    "sv8": { "rates": { "Special Illustration Rare": 87, "Hyper Rare": 189 }, "by": "TCGplayer", "box": true },
-    "sv8pt5": { "rates": { "Special Illustration Rare": 45, "Hyper Rare": 180 }, "by": "TCGplayer", "box": false, "god": "" },
-    "zsv10pt5": { "rates": { "Illustration Rare": 6, "Ultra Rare": 16, "Special Illustration Rare": 80 }, "by": "TCGplayer", "box": false, "god": "" },
-    "rsv10pt5": { "rates": { "Illustration Rare": 6, "Ultra Rare": 16, "Special Illustration Rare": 80 }, "by": "TCGplayer", "box": false, "god": "" }
+ "v": 1,
+ "updated": "2026-12-07",
+ "about": "How often each rarity turns up in one English booster pack, as 1 in N packs for ANY card of that rarity. Pokemon publishes no odds: these are measured counts (TCGplayer's Authentication Center, Elite Fourum tallies of opening videos and box counts) or marked est. Read by In the Binder (phone, web, Pro Tracker).",
+ "series": {
+  "me": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Ultra Rare": 12,
+    "Special Illustration Rare": 80,
+    "Mega Hyper Rare": 1081
+   },
+   "by": "TCGplayer (Pitch Black)",
+   "est": true,
+   "box": true
   }
+ },
+ "sets": {
+  "me1": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Special Illustration Rare": 101,
+    "Mega Hyper Rare": 1260
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "me2": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Special Illustration Rare": 80,
+    "Mega Hyper Rare": 1260
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "me2pt5": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Ultra Rare": 21,
+    "Mega Attack Rare": 29,
+    "Special Illustration Rare": 70,
+    "Mega Hyper Rare": 540
+   },
+   "by": "TCGplayer",
+   "box": false,
+   "god": "950-2,000"
+  },
+  "me3": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Ultra Rare": 12,
+    "Special Illustration Rare": 80,
+    "Mega Hyper Rare": 1000
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "me4": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Ultra Rare": 12,
+    "Special Illustration Rare": 90,
+    "Mega Hyper Rare": 956
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "me5": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Ultra Rare": 12,
+    "Special Illustration Rare": 80,
+    "Mega Hyper Rare": 1081
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "me55": {
+   "rates": {
+    "Illustration Rare": 5,
+    "Special Illustration Rare": 21,
+    "Futuristic Rare": 100,
+    "RGB Rare": 3200
+   },
+   "by": "TCGplayer",
+   "box": false
+  },
+  "me6": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Ultra Rare": 12,
+    "Special Illustration Rare": 80,
+    "Mega Hyper Rare": 1081
+   },
+   "by": "Pitch Black, TCGplayer",
+   "est": true,
+   "box": true
+  },
+  "sv1": {
+   "rates": {
+    "Double Rare": 5,
+    "Illustration Rare": 9,
+    "Special Illustration Rare": 32,
+    "Hyper Rare": 54
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "sv2": {
+   "rates": {
+    "Double Rare": 6,
+    "Ultra Rare": 15,
+    "Illustration Rare": 13,
+    "Special Illustration Rare": 32,
+    "Hyper Rare": 54
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "sv3": {
+   "rates": {
+    "Double Rare": 6,
+    "Ultra Rare": 15,
+    "Illustration Rare": 13,
+    "Special Illustration Rare": 32,
+    "Hyper Rare": 54
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "sv3pt5": {
+   "rates": {
+    "Double Rare": 7.5,
+    "Ultra Rare": 16.7,
+    "Illustration Rare": 13,
+    "Special Illustration Rare": 28,
+    "Hyper Rare": 35
+   },
+   "by": "DigitalTQ, 700 packs",
+   "est": true,
+   "box": false
+  },
+  "sv4": {
+   "rates": {
+    "Double Rare": 6,
+    "Ultra Rare": 15,
+    "Illustration Rare": 13,
+    "Special Illustration Rare": 47,
+    "Hyper Rare": 82
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "sv5": {
+   "rates": {
+    "Double Rare": 6,
+    "Illustration Rare": 13,
+    "Ultra Rare": 15,
+    "ACE SPEC Rare": 20,
+    "Special Illustration Rare": 86,
+    "Hyper Rare": 139
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "sv6": {
+   "rates": {
+    "Double Rare": 6,
+    "Illustration Rare": 13,
+    "Ultra Rare": 15,
+    "ACE SPEC Rare": 20,
+    "Special Illustration Rare": 86,
+    "Hyper Rare": 146
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "sv6pt5": {
+   "rates": {
+    "Special Illustration Rare": 50
+   },
+   "by": "community",
+   "est": true,
+   "box": false
+  },
+  "sv7": {
+   "rates": {
+    "Double Rare": 6,
+    "Ultra Rare": 17,
+    "Illustration Rare": 13,
+    "Special Illustration Rare": 90,
+    "Hyper Rare": 137
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "sv8": {
+   "rates": {
+    "Double Rare": 6,
+    "Ultra Rare": 15,
+    "Illustration Rare": 13,
+    "Special Illustration Rare": 87,
+    "Hyper Rare": 189
+   },
+   "by": "TCGplayer",
+   "box": true
+  },
+  "sv8pt5": {
+   "rates": {
+    "Ultra Rare": 13,
+    "ACE SPEC Rare": 21,
+    "Special Illustration Rare": 45,
+    "Hyper Rare": 180
+   },
+   "by": "TCGplayer",
+   "box": false,
+   "god": ""
+  },
+  "zsv10pt5": {
+   "rates": {
+    "Illustration Rare": 6,
+    "Ultra Rare": 16,
+    "Special Illustration Rare": 80
+   },
+   "by": "TCGplayer",
+   "box": false,
+   "god": ""
+  },
+  "rsv10pt5": {
+   "rates": {
+    "Illustration Rare": 6,
+    "Ultra Rare": 16,
+    "Special Illustration Rare": 80
+   },
+   "by": "TCGplayer",
+   "box": false,
+   "god": ""
+  },
+  "sv4pt5": {
+   "rates": {
+    "Shiny Rare": 4,
+    "Shiny Ultra Rare": 13,
+    "Illustration Rare": 14,
+    "Ultra Rare": 15,
+    "Special Illustration Rare": 58,
+    "Hyper Rare": 62
+   },
+   "by": "TCGplayer, 1,500 packs",
+   "box": false
+  },
+  "sv9": {
+   "rates": {
+    "Double Rare": 6,
+    "Ultra Rare": 15,
+    "Illustration Rare": 13,
+    "Special Illustration Rare": 86,
+    "Hyper Rare": 139
+   },
+   "by": "from TCGplayers rates for the sets before it",
+   "est": true
+  },
+  "sv10": {
+   "rates": {
+    "Double Rare": 6,
+    "Ultra Rare": 15,
+    "Illustration Rare": 13,
+    "Special Illustration Rare": 86,
+    "Hyper Rare": 139
+   },
+   "by": "from TCGplayers rates for the sets before it",
+   "est": true
+  },
+  "swsh1": {
+   "rates": {
+    "Rare Ultra": 26.75,
+    "Rare Holo V": 7.04,
+    "Rare Holo VMAX": 45.37,
+    "Rare Rainbow": 81.19,
+    "Rare Secret": 110.19
+   },
+   "by": "Elite Fourum, 4,628 packs"
+  },
+  "swsh2": {
+   "rates": {
+    "Rare Ultra": 26.56,
+    "Rare Holo V": 7.91,
+    "Rare Holo VMAX": 29.42,
+    "Rare Rainbow": 66.73,
+    "Rare Secret": 105.23
+   },
+   "by": "Elite Fourum, 2,736 packs"
+  },
+  "swsh3": {
+   "rates": {
+    "Rare Ultra": 25.98,
+    "Rare Holo V": 7.95,
+    "Rare Holo VMAX": 25.98,
+    "Rare Rainbow": 84.0,
+    "Rare Secret": 114.55
+   },
+   "by": "Elite Fourum, 5,040 packs"
+  },
+  "swsh35": {
+   "rates": {
+    "Rare Ultra": 18.56,
+    "Rare Holo V": 6.36,
+    "Rare Holo VMAX": 29.83,
+    "Rare Rainbow": 63.84,
+    "Rare Secret": 76.0
+   },
+   "by": "Elite Fourum, 3,192 packs",
+   "box": false
+  },
+  "swsh45": {
+   "rates": {
+    "Rare Ultra": 30.8,
+    "Rare Holo V": 9.23,
+    "Rare Holo VMAX": 18.38,
+    "Rare Rainbow": 84.12,
+    "Amazing Rare": 17.36
+   },
+   "by": "Elite Fourum, 2,187 packs",
+   "box": false
+  },
+  "swsh45sv": {
+   "rates": {
+    "Rare Shiny": 4.4,
+    "Rare Secret": 109.35,
+    "Rare Holo V": 19.84,
+    "Rare Holo VMAX": 25.51
+   },
+   "by": "Elite Fourum, 2,187 packs",
+   "box": false
+  },
+  "swsh11": {
+   "rates": {
+    "Rare Holo V": 8.6,
+    "Radiant Rare": 19.96,
+    "Rare Rainbow": 78.12,
+    "Rare Secret": 131.58,
+    "Rare Ultra": 25.64,
+    "Rare Holo VMAX": 158.37,
+    "Rare Holo VSTAR": 26.4
+   },
+   "by": "TCGplayer"
+  },
+  "swsh11tg": {
+   "rates": {
+    "Trainer Gallery Rare Holo": 12.06,
+    "Rare Secret": 116.28,
+    "Rare Holo V": 76.61,
+    "Rare Holo VMAX": 134.07,
+    "Rare Ultra": 89.38
+   },
+   "by": "TCGplayer"
+  },
+  "swsh9tg": {
+   "rates": {
+    "Trainer Gallery Rare Holo": 12.06,
+    "Rare Secret": 116.28,
+    "Rare Holo V": 84.12,
+    "Rare Holo VMAX": 100.95,
+    "Rare Ultra": 100.95
+   },
+   "by": "from Lost Origin, TCGplayer",
+   "est": true
+  },
+  "swsh10tg": {
+   "rates": {
+    "Trainer Gallery Rare Holo": 12.06,
+    "Rare Secret": 116.28,
+    "Rare Holo V": 56.08,
+    "Rare Holo VMAX": 252.37,
+    "Rare Ultra": 100.95
+   },
+   "by": "from Lost Origin, TCGplayer",
+   "est": true
+  },
+  "swsh12tg": {
+   "rates": {
+    "Trainer Gallery Rare Holo": 12.06,
+    "Rare Secret": 116.28,
+    "Rare Holo V": 76.61,
+    "Rare Holo VMAX": 134.07,
+    "Rare Ultra": 89.38
+   },
+   "by": "from Lost Origin, TCGplayer",
+   "est": true
+  },
+  "swsh9": {
+   "rates": {
+    "Rare Holo V": 8.6,
+    "Rare Rainbow": 78.12,
+    "Rare Secret": 131.58,
+    "Rare Ultra": 25.64,
+    "Rare Holo VMAX": 52.79,
+    "Rare Holo VSTAR": 39.59
+   },
+   "by": "from Lost Origin, TCGplayer",
+   "est": true
+  },
+  "swsh10": {
+   "rates": {
+    "Rare Holo V": 8.6,
+    "Radiant Rare": 19.96,
+    "Rare Rainbow": 78.12,
+    "Rare Secret": 131.58,
+    "Rare Ultra": 25.64,
+    "Rare Holo VMAX": 101.81,
+    "Rare Holo VSTAR": 29.09
+   },
+   "by": "from Lost Origin, TCGplayer",
+   "est": true
+  },
+  "swsh12": {
+   "rates": {
+    "Rare Holo V": 8.6,
+    "Radiant Rare": 19.96,
+    "Rare Rainbow": 78.12,
+    "Rare Secret": 131.58,
+    "Rare Ultra": 25.64,
+    "Rare Holo VMAX": 158.37,
+    "Rare Holo VSTAR": 26.4
+   },
+   "by": "from Lost Origin, TCGplayer",
+   "est": true
+  },
+  "pgo": {
+   "rates": {
+    "Rare Holo V": 8.6,
+    "Radiant Rare": 19.96,
+    "Rare Rainbow": 78.12,
+    "Rare Secret": 131.58,
+    "Rare Ultra": 25.64,
+    "Rare Holo VMAX": 67.87,
+    "Rare Holo VSTAR": 33.94
+   },
+   "by": "from Lost Origin, TCGplayer",
+   "est": true,
+   "box": false
+  },
+  "swsh4": {
+   "rates": {
+    "Rare Ultra": 26,
+    "Rare Holo V": 7.8,
+    "Rare Holo VMAX": 29,
+    "Rare Rainbow": 78,
+    "Rare Secret": 110
+   },
+   "by": "from the first Sword & Shield sets, Elite Fourum",
+   "est": true
+  },
+  "swsh5": {
+   "rates": {
+    "Rare Ultra": 26,
+    "Rare Holo V": 7.8,
+    "Rare Holo VMAX": 29,
+    "Rare Rainbow": 78,
+    "Rare Secret": 110
+   },
+   "by": "from the first Sword & Shield sets, Elite Fourum",
+   "est": true
+  },
+  "swsh6": {
+   "rates": {
+    "Rare Ultra": 26,
+    "Rare Holo V": 7.8,
+    "Rare Holo VMAX": 29,
+    "Rare Rainbow": 78,
+    "Rare Secret": 110
+   },
+   "by": "from the first Sword & Shield sets, Elite Fourum",
+   "est": true
+  },
+  "swsh7": {
+   "rates": {
+    "Rare Ultra": 26,
+    "Rare Holo V": 7.8,
+    "Rare Holo VMAX": 29,
+    "Rare Rainbow": 78,
+    "Rare Secret": 110
+   },
+   "by": "from the first Sword & Shield sets, Elite Fourum",
+   "est": true
+  },
+  "swsh8": {
+   "rates": {
+    "Rare Ultra": 26,
+    "Rare Holo V": 7.8,
+    "Rare Holo VMAX": 29,
+    "Rare Rainbow": 78,
+    "Rare Secret": 110
+   },
+   "by": "from the first Sword & Shield sets, Elite Fourum",
+   "est": true
+  },
+  "sm1": {
+   "rates": {
+    "Rare Ultra": 23.72,
+    "Rare Holo GX": 8.97,
+    "Rare Rainbow": 68.16,
+    "Rare Secret": 123.16
+   },
+   "by": "Elite Fourum, 7,020 packs"
+  },
+  "sm2": {
+   "rates": {
+    "Rare Ultra": 27.84,
+    "Rare Holo GX": 9.0,
+    "Rare Rainbow": 77.33,
+    "Rare Secret": 122.82
+   },
+   "by": "Elite Fourum, 2,088 packs"
+  },
+  "sm3": {
+   "rates": {
+    "Rare Ultra": 25.44,
+    "Rare Holo GX": 9.14,
+    "Rare Rainbow": 62.81,
+    "Rare Secret": 105.79
+   },
+   "by": "Elite Fourum, 2,010 packs"
+  },
+  "sm35": {
+   "rates": {
+    "Rare Ultra": 25.18,
+    "Rare Holo GX": 8.44,
+    "Rare Rainbow": 66.78,
+    "Rare Secret": 109.71,
+    "Rare Shining": 11.46
+   },
+   "by": "Elite Fourum, 1,536 packs",
+   "box": false
+  },
+  "sm4": {
+   "rates": {
+    "Rare Ultra": 22.5,
+    "Rare Holo GX": 12.05,
+    "Rare Rainbow": 90.0,
+    "Rare Secret": 90.0
+   },
+   "by": "Elite Fourum, 1,530 packs"
+  },
+  "sm5": {
+   "rates": {
+    "Rare Ultra": 23.25,
+    "Rare Holo GX": 12.49,
+    "Rare Rainbow": 66.96,
+    "Rare Secret": 128.77,
+    "Rare Prism Star": 11.47
+   },
+   "by": "Elite Fourum, 1,674 packs"
+  },
+  "sm6": {
+   "rates": {
+    "Rare Ultra": 28.09,
+    "Rare Holo GX": 13.45,
+    "Rare Rainbow": 74.35,
+    "Rare Secret": 140.44,
+    "Rare Prism Star": 12.64
+   },
+   "by": "Elite Fourum, 1,264 packs"
+  },
+  "sm7": {
+   "rates": {
+    "Rare Ultra": 26.43,
+    "Rare Holo GX": 9.67,
+    "Rare Rainbow": 82.22,
+    "Rare Secret": 113.85,
+    "Rare Prism Star": 18.27
+   },
+   "by": "Elite Fourum, 1,480 packs"
+  },
+  "sm75": {
+   "rates": {
+    "Rare Ultra": 14.41,
+    "Rare Holo GX": 6.48,
+    "Rare Rainbow": 43.22,
+    "Rare Secret": 129.67,
+    "Rare Prism Star": 9.26
+   },
+   "by": "Elite Fourum, 389 packs",
+   "box": false
+  },
+  "sm8": {
+   "rates": {
+    "Rare Ultra": 22.75,
+    "Rare Holo GX": 9.73,
+    "Rare Rainbow": 74.94,
+    "Rare Secret": 98.0,
+    "Rare Prism Star": 8.22
+   },
+   "by": "Elite Fourum, 1,274 packs"
+  },
+  "sm9": {
+   "rates": {
+    "Rare Ultra": 20.76,
+    "Rare Holo GX": 10.77,
+    "Rare Rainbow": 96.89,
+    "Rare Secret": 145.33,
+    "Rare Prism Star": 16.77
+   },
+   "by": "Elite Fourum, 872 packs"
+  },
+  "sm10": {
+   "rates": {
+    "Rare Ultra": 24.3,
+    "Rare Holo GX": 10.13,
+    "Rare Rainbow": 72.0,
+    "Rare Secret": 111.09
+   },
+   "by": "Elite Fourum, 3,888 packs"
+  },
+  "sm11": {
+   "rates": {
+    "Rare Ultra": 22.95,
+    "Rare Holo GX": 7.86,
+    "Rare Rainbow": 69.28,
+    "Rare Secret": 111.27
+   },
+   "by": "Elite Fourum, 3,672 packs"
+  },
+  "sm115": {
+   "rates": {
+    "Rare Ultra": 20.52,
+    "Rare Holo GX": 6.64,
+    "Rare Rainbow": 58.52
+   },
+   "by": "Elite Fourum, 1,580 packs",
+   "box": false
+  },
+  "sm12": {
+   "rates": {
+    "Rare Ultra": 27.27,
+    "Rare Holo GX": 8.39,
+    "Rare Rainbow": 66.72
+   },
+   "by": "Elite Fourum, 3,136 packs"
+  },
+  "sma": {
+   "rates": {
+    "Rare Shiny": 3.72,
+    "Rare Shiny GX": 8.81
+   },
+   "by": "Elite Fourum, 1,580 packs",
+   "box": false
+  },
+  "xy1": {
+   "rates": {
+    "Rare Holo EX": 9,
+    "Rare Ultra": 36
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy2": {
+   "rates": {
+    "Rare Holo EX": 9,
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy3": {
+   "rates": {
+    "Rare Holo EX": 9,
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy4": {
+   "rates": {
+    "Rare Holo EX": 9,
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy5": {
+   "rates": {
+    "Rare Holo EX": 9,
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy6": {
+   "rates": {
+    "Rare Holo EX": 9,
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy7": {
+   "rates": {
+    "Rare Holo EX": 6,
+    "Rare Ultra": 12,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy8": {
+   "rates": {
+    "Rare Holo EX": 6,
+    "Rare Ultra": 12,
+    "Rare BREAK": 12,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy9": {
+   "rates": {
+    "Rare Holo EX": 6,
+    "Rare Ultra": 12,
+    "Rare BREAK": 12,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy10": {
+   "rates": {
+    "Rare Holo EX": 6,
+    "Rare Ultra": 12,
+    "Rare BREAK": 12,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy11": {
+   "rates": {
+    "Rare Holo EX": 6,
+    "Rare Ultra": 12,
+    "Rare BREAK": 12,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "xy12": {
+   "rates": {
+    "Rare Holo EX": 6,
+    "Rare Ultra": 12,
+    "Rare BREAK": 12
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw1": {
+   "rates": {
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw2": {
+   "rates": {
+    "Rare Ultra": 36
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw3": {
+   "rates": {
+    "Rare Ultra": 18,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw4": {
+   "rates": {
+    "Rare Holo EX": 18,
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw5": {
+   "rates": {
+    "Rare Holo EX": 18,
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw6": {
+   "rates": {
+    "Rare Holo EX": 18,
+    "Rare Ultra": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw7": {
+   "rates": {
+    "Rare Holo EX": 18,
+    "Rare Ultra": 36,
+    "Rare Secret": 72,
+    "Rare ACE": 36
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw8": {
+   "rates": {
+    "Rare Holo EX": 18,
+    "Rare Ultra": 36,
+    "Rare Secret": 72,
+    "Rare ACE": 36
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw9": {
+   "rates": {
+    "Rare Holo EX": 18,
+    "Rare Ultra": 36,
+    "Rare Secret": 72,
+    "Rare ACE": 36
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw10": {
+   "rates": {
+    "Rare Holo EX": 18,
+    "Rare Ultra": 36,
+    "Rare Secret": 72,
+    "Rare ACE": 36
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "bw11": {
+   "rates": {
+    "Rare Holo EX": 9
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "hgss1": {
+   "rates": {
+    "Rare Prime": 6.5,
+    "LEGEND": 15,
+    "Rare Secret": 108
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "hgss2": {
+   "rates": {
+    "Rare Prime": 6.5,
+    "LEGEND": 15,
+    "Rare Secret": 108
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "hgss3": {
+   "rates": {
+    "Rare Prime": 6.5,
+    "LEGEND": 15,
+    "Rare Secret": 108
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "hgss4": {
+   "rates": {
+    "Rare Prime": 6.5,
+    "LEGEND": 15,
+    "Rare Secret": 108
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "dp1": {
+   "rates": {
+    "Rare Holo LV.X": 36
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "dp2": {
+   "rates": {
+    "Rare Holo LV.X": 36,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "dp3": {
+   "rates": {
+    "Rare Holo LV.X": 36
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "dp4": {
+   "rates": {
+    "Rare Holo LV.X": 18
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "dp5": {
+   "rates": {
+    "Rare Holo LV.X": 18
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "dp6": {
+   "rates": {
+    "Rare Holo LV.X": 18
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "dp7": {
+   "rates": {
+    "Rare Holo LV.X": 18,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "pl1": {
+   "rates": {
+    "Rare Holo LV.X": 18,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "pl2": {
+   "rates": {
+    "Rare Holo LV.X": 18,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "pl3": {
+   "rates": {
+    "Rare Holo LV.X": 18,
+    "Rare Secret": 72
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "pl4": {
+   "rates": {
+    "Rare Holo LV.X": 18
+   },
+   "by": "Flipside Gaming rarity review",
+   "est": true
+  },
+  "ex1": {
+   "rates": {
+    "Rare Holo": 6.0,
+    "Rare Holo EX": 6.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex2": {
+   "rates": {
+    "Rare Holo": 6.0,
+    "Rare Holo EX": 6.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex3": {
+   "rates": {
+    "Rare Holo": 7.2,
+    "Rare Holo EX": 6.0,
+    "Rare Secret": 36.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex4": {
+   "rates": {
+    "Rare Holo": 4.14,
+    "Rare Holo EX": 12.0,
+    "Rare Secret": 120.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex5": {
+   "rates": {
+    "Rare Holo": 4.0,
+    "Rare Holo EX": 12.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex6": {
+   "rates": {
+    "Rare Holo": 4.5,
+    "Rare Holo EX": 12.0,
+    "Rare Secret": 36.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex7": {
+   "rates": {
+    "Rare Holo": 4.39,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0,
+    "Rare Secret": 120.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex8": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex15": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0
+   },
+   "by": "Elite Fourum box counts"
+  },
+  "ex9": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Secret": 120.0
+   },
+   "by": "from the EX sets around it, Elite Fourum",
+   "est": true
+  },
+  "ex10": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0,
+    "Rare Secret": 120.0
+   },
+   "by": "from the EX sets around it, Elite Fourum",
+   "est": true
+  },
+  "ex11": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0,
+    "Rare Secret": 120.0
+   },
+   "by": "from the EX sets around it, Elite Fourum",
+   "est": true
+  },
+  "ex12": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0,
+    "Rare Secret": 120.0
+   },
+   "by": "from the EX sets around it, Elite Fourum",
+   "est": true
+  },
+  "ex13": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0,
+    "Rare Secret": 120.0
+   },
+   "by": "from the EX sets around it, Elite Fourum",
+   "est": true
+  },
+  "ex14": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0
+   },
+   "by": "from the EX sets around it, Elite Fourum",
+   "est": true
+  },
+  "ex16": {
+   "rates": {
+    "Rare Holo": 4.24,
+    "Rare Holo EX": 12.0,
+    "Rare Holo Star": 72.0
+   },
+   "by": "from the EX sets around it, Elite Fourum",
+   "est": true
+  },
+  "base1": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "base2": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "base3": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "base4": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "base5": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "gym1": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "gym2": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "neo1": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "neo2": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "neo3": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "neo4": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  },
+  "base6": {
+   "rates": {
+    "Rare Holo": 3
+   },
+   "by": "about one holo in three packs",
+   "est": true
+  }
+ }
 }
