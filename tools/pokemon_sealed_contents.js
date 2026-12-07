@@ -249,6 +249,11 @@ function buildContents({ sealed, promos, promoUsd = new Map(), tpToCard = new Ma
       return [p.n, packPid, p.set ? p.set.slice(0, 60) : ''];
     });
     if (!pk.length && lang === 'EN') { const n = packsFromName(name, type); if (n) pk.push([n, own, '']); }
+    // 7 Dec 2026 audit: TCGplayer has no description for most Black & White, XY and
+    // Sun & Moon Elite Trainer Boxes, so "What's inside" was empty. Every ETB of a
+    // main set of those eras holds 8 of the set's packs (special sets - Generations,
+    // Dragon Majesty, Hidden Fates... - had other counts, so they are left alone).
+    if (!pk.length && lang === 'EN' && type === 'Elite Trainer Box' && own && /^(BW|XY|SM)\b/.test(String(gname))) pk.push([8, own, '']);
     const pcBox = /Pokémon Center/.test(type);
     // A box under "Miscellaneous" takes the era of the set its packs come from.
     const packGroup = pk.map((p) => groupOfPack.get(p[1])).find(Boolean);

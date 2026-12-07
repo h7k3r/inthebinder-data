@@ -61,6 +61,10 @@ const sealed = [
   S(712099, 'Delta Reign Booster Pack', 'Booster Pack', '', 'ME06: Delta Reign', 24831),
   S(712093, 'Delta Reign 3 Pack Blister [Seel]', 'Blister Pack', 'Blurb!<br>Each blister comes with 3 booster packs and a promotional card.', 'ME06: Delta Reign', 24831),
   S(600001, 'Some Premium Collection', 'Premium Collection', ul('4 Pokémon TCG booster packs', '1 foil promo card featuring Magneton'), 'Miscellaneous Cards & Products', 2374),
+  S(120690, 'Steam Siege Booster Pack', 'Booster Pack', '', 'XY - Steam Siege', 1451),
+  S(120697, 'Steam Siege Elite Trainer Box', 'Elite Trainer Box', '', 'XY - Steam Siege', 1451),
+  S(123740, 'Generations Booster Pack', 'Booster Pack', '', 'Generations', 1728),
+  S(123741, 'Generations Elite Trainer Box', 'Elite Trainer Box', '', 'Generations', 1728),
 ];
 const { items } = C.buildContents({ sealed, promos, promoUsd: new Map([[594386, 2.5], [594468, 9.1]]), tpToCard: new Map([[594386, 'svp-159']]) });
 
@@ -88,4 +92,18 @@ ok('Miscellaneous box with no set named: packs unpriced, promo not guessed', () 
   assert.deepStrictEqual(m.pk, [[4, 0, '']]);
   assert.deepStrictEqual(m.pr[0][2], []);
 });
+ok('XY/SM/BW ETB with no description: 8 of its own set\'s packs; special-set ETB left alone', () => {
+  assert.deepStrictEqual(items[120697].pk, [[8, 120690, '']]);
+  assert.strictEqual(items[123741], undefined);
+});
+{
+  const B = require('./build_pokemon_sealed');
+  const P2 = (ext) => ({ name: 'x', extendedData: Object.entries(ext).map(([name, value]) => ({ name, value })) });
+  ok('a card without a number is not a sealed product', () => {
+    assert.ok(B.isCard(P2({ Rarity: 'Common', 'Card Type': 'Energy' })));
+    assert.ok(B.isCard(P2({ Rarity: 'Rare', CardType: 'Pokemon', HP: '60', 'Attack 1': 'Tackle' })));
+    assert.ok(!B.isCard(P2({ CardText: 'A box', UPC: '123' })));
+    assert.ok(!B.isCard(P2({ CardText: 'Code', Rarity: 'Code Card' })));
+  });
+}
 console.log(`${n} checks passed`);

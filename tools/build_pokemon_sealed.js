@@ -38,15 +38,21 @@ const TYPES = [
   [/blister|checklane/i, 'Blister Pack'],
   [/booster pack|sleeved booster|\bpack\b/i, 'Booster Pack'],
   [/mini tin/i, 'Mini Tin'],
-  [/\btin\b/i, 'Collector Tin'],
+  // 7 Dec 2026: "Tins [Set of 3]" and the Collector Chests (tin lunch boxes) were "Sealed Product".
+  [/\btins?\b|collector('s)? chest|adventure chest/i, 'Collector Tin'],
   [/ultra.?premium/i, 'Ultra-Premium Collection'],
-  [/build (&|and) battle/i, 'Build & Battle Box'],
-  [/battle deck|theme deck|starter (deck|set)|league battle deck|deck\b/i, 'Theme Deck'],
-  [/collection|box\b|gift set/i, 'Premium Collection'],
+  [/build (&|and) battle|prerelease kit|launch kit/i, 'Build & Battle Box'],
+  [/battle decks?|theme deck|starter (deck|set)|league battle deck|decks?\b|trainer kit|battle academy|my first battle|card game classic/i, 'Theme Deck'],
+  [/collection|box\b|gift set|showcase|calendar|toolkit|bundle\b|commemoration set|special set|card (file )?set|briefcase/i, 'Premium Collection'],
 ];
 const typeOf = (name) => { for (const [re, t] of TYPES) if (re.test(name)) return t; return 'Sealed Product'; };
 // Not sealed product at all, even without a card number.
 const SKIP = /code card|jumbo|oversized|\bsleeves?\b|deck box|playmat|card sleeves|storage/i;
+// 7 Dec 2026 audit: about 3,000 single cards had slipped in as "Sealed Product" -
+// groups whose cards carry no Number (World Championship deck cards, old Japanese
+// sets, vending-machine cards, City Gym decks). A card has a Rarity and a card
+// type, HP or attack; no box, tin or deck has those.
+const isCard = (p) => !!ext(p, 'Rarity') && ['Card Type', 'CardType', 'HP', 'Stage', 'Attack 1'].some((k) => !!ext(p, k));
 
 async function get(url, tries = 4) {
   for (let i = 1; ; i++) {
@@ -79,7 +85,7 @@ async function main() {
       await sleep(120);
       let products;
       try { products = (await get(`https://tcgcsv.com/tcgplayer/${cat}/${g.groupId}/products`)).results || []; } catch (e) { failed++; continue; }
-      const sealed = products.filter((p) => !ext(p, 'Number') && p.name && !SKIP.test(p.name));
+      const sealed = products.filter((p) => !ext(p, 'Number') && p.name && !SKIP.test(p.name) && !isCard(p));
       const promoSet = lang === 'EN' && /promo/i.test(String(g.name || ''));
       const promoCards = promoSet ? products.filter((p) => ext(p, 'Number') && p.name) : [];
       if (!sealed.length && !promoCards.length) continue;
@@ -135,4 +141,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });
-module.exports = { typeOf, TYPES, SKIP };
+module.exports = { typeOf, TYPES, SKIP, isCard };
