@@ -1,0 +1,35 @@
+{
+    "at":  "2026-12-17T21:15:13Z",
+    "lastOk":  "2026-12-17T21:15:13Z",
+    "status":  "nothing new",
+    "alerts":  [
+
+               ],
+    "en":  {
+               "changed":  false,
+               "addedCards":  0
+           },
+    "ja":  {
+               "changed":  false,
+               "addedCards":  0
+           },
+    "sources":  [
+                    {
+                        "name":  "English",
+                        "last":  "2026-11-22T04:28:41Z",
+                        "days":  26
+                    },
+                    {
+                        "name":  "Japanese",
+                        "last":  "2026-12-15T11:40:00Z",
+                        "days":  2
+                    }
+                ],
+    "backup":  {
+                   "at":  "2026-12-17T21:13:15.197Z",
+                   "ok":  true,
+                   "lastGood":  "2026-12-17T21:13:15.197Z",
+                   "copies":  1,
+                   "needsLook":  false
+               }
+}
