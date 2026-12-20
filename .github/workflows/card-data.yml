@@ -202,10 +202,14 @@ jobs:
       # 20 Dec 2026). Today comes from the prices built above; days that are
       # missing (the first run, a new set, a day the job did not run) come from
       # the same tcgcsv archives as the weekly history. A failure keeps
-      # yesterday's files.
+      # yesterday's files and never stops the rest of the job: if the checks
+      # fail, the step is skipped and everything else is still published.
       - name: Pokemon daily prices checks
+        id: daily_checks
+        continue-on-error: true
         run: node tools/test_pokemon_daily.js
       - name: Pokemon daily prices
+        if: steps.daily_checks.outcome == 'success'
         continue-on-error: true
         timeout-minutes: 60
         run: node tools/build_pokemon_daily.js --out out --cache /tmp/tcgcsv-archive
