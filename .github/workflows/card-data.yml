@@ -197,6 +197,19 @@ jobs:
             node tools/build_pokemon_history.js --out out
           fi
 
+      # One price A DAY for the last 90 days, for the 1W / 1M / 3M views of the
+      # value chart (tools/build_pokemon_daily.js -> pokemon/daily/<setId>.json,
+      # 20 Dec 2026). Today comes from the prices built above; days that are
+      # missing (the first run, a new set, a day the job did not run) come from
+      # the same tcgcsv archives as the weekly history. A failure keeps
+      # yesterday's files.
+      - name: Pokemon daily prices checks
+        run: node tools/test_pokemon_daily.js
+      - name: Pokemon daily prices
+        continue-on-error: true
+        timeout-minutes: 60
+        run: node tools/build_pokemon_daily.js --out out --cache /tmp/tcgcsv-archive
+
       - name: Publish the data branch (one commit, replaced each run)
         run: |
           cd out

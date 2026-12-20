@@ -373,4 +373,5 @@ async function topUp() {
 }
 
 if (require.main === module) (NEW_SETS ? newSets() : FILL ? fill() : BACKFILL ? backfill() : topUp()).catch((e) => { console.error(e); process.exitCode = 1; });
-module.exports = { pricesFromRows, APP_VARIANT, newSets };
+// loadIndex, sevenZip and archiveDay are also used by build_pokemon_daily.js (20 Dec 2026).
+module.exports = { pricesFromRows, APP_VARIANT, newSets, loadIndex, sevenZip, archiveDay };
