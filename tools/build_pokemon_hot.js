@@ -24,6 +24,15 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { APP_VARIANT } = require('./build_pokemon_history');
+
+/**
+ * A printing in the app's own names. The price files use TCGplayer's
+ * ("reverseHolofoil"), the app's slots are "<card>::reverse": with TCGplayer's
+ * name in hot.json a tap on a mover opened the card's Normal printing instead
+ * (20 Dec 2026: Mantyke's reverse holo, +177%, opened on Normal at a flat price).
+ */
+const appVariantOf = (variant) => (variant ? (APP_VARIANT[variant] || variant) : null);
 
 const MIN_PRICE = 5;      // today, in the base currency
 const MIN_PREV = 3;       // before
@@ -126,7 +135,7 @@ function main() {
     if (!info) return null;
     const m = (map.cards && map.cards[id]) || {};
     return {
-      id, variant: variant || null, name: info.name, set_id: info.set_id, set_name: setName.get(info.set_id) || info.set_id,
+      id, variant: appVariantOf(variant), name: info.name, set_id: info.set_id, set_name: setName.get(info.set_id) || info.set_id,
       number: info.number, image: m.img ? `${m.img}/low.webp` : null,
       price: round2(r.price), prev: round2(r.prev), change_pct: r.change_pct, currency,
     };
@@ -170,4 +179,4 @@ function main() {
 if (require.main === module) {
   try { main(); } catch (e) { console.error(e); process.exitCode = 1; }
 }
-module.exports = { rank };
+module.exports = { rank, appVariantOf };

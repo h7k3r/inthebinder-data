@@ -41,3 +41,16 @@ r = rank([{ key: 'a', price: 2000, prev: 1500 }, { key: 'b', price: 60, prev: 40
 assert.deepStrictEqual(r.movers.map((x) => x.key), ['c', 'd']);
 
 console.log('pokemon hot ranking: all checks passed');
+
+// 20 Dec 2026: a mover's printing is written in the app's names
+{
+  const { appVariantOf } = require('./build_pokemon_hot');
+  assert.strictEqual(appVariantOf('reverseHolofoil'), 'reverse');
+  assert.strictEqual(appVariantOf('holofoil'), 'holo');
+  assert.strictEqual(appVariantOf('normal'), 'normal');
+  assert.strictEqual(appVariantOf('1stEditionHolofoil'), 'firstEditionHolo');
+  assert.strictEqual(appVariantOf('somethingNew'), 'somethingNew', 'an unknown name is passed on as it is');
+  assert.strictEqual(appVariantOf(''), null);
+  assert.strictEqual(appVariantOf(undefined), null);
+  console.log('hot printing names ok');
+}
