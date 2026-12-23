@@ -24,7 +24,9 @@
  * the app has no pocket for them. Nothing is guessed: a card that does not
  * join has no price, and only TCGplayer's market price (from sales) is used.
  *
- * Writes <out>/pokemon-ja/<FILE>.json  { set, day, currency, source, group, prices: { slotId: usd } }
+ * Writes <out>/pokemon-ja/<FILE>.json  { set, day, currency, source, group, prices: { slotId: usd }, ids: { cardId: productId } }
+ *        ids (23 Dec 2026): the TCGplayer product of the plain printing, with or without a price today. The app asks
+ *        PokeInvest for a Japanese slab with it. A card that joins two products has none.
  *        <out>/pokemon-ja/index.json   { day, sets: { 'ja:SV2a': { file, count } } }
  * FILE is the set code with anything but letters, digits, '-' and '_' as '_'
  * (the app uses the same rule: prices.js jaPriceFile).
@@ -142,6 +144,16 @@ function priceFor(prices, variant) {
   return subs.length === 1 ? prices[subs[0]] : null;
 }
 
+/** cardId -> the one plain product its regular pockets join; a card with two different ones is left out. */
+function addId(ids, slotId, variant, products) {
+  if (variant !== 'normal' && variant !== 'holo') return;
+  const cardId = String(slotId).split('::')[0];
+  const found = [...new Set(products.map((p) => p.productId))];
+  const one = found.length === 1 ? found[0] : null;
+  ids[cardId] = cardId in ids && ids[cardId] !== one ? null : one;
+}
+const cleanIds = (ids) => Object.fromEntries(Object.entries(ids).filter(([, v]) => v > 0));
+
 async function main() {
   if (!DB || !fs.existsSync(DB)) throw new Error('--db <pokecard_i18n.db> is required');
   const db = new DatabaseSync(DB, { readOnly: true });
@@ -169,6 +181,7 @@ async function main() {
     try { g = await groupData(gid); } catch (e) { console.warn(`${code}: ${e.message}`); continue; }
     rep.matched++;
     const prices = {};
+    const ids = {};
     for (const s of slotQ.all(id)) {
       rep.slots++;
       rep.slotsByVariant[s.variant] = (rep.slotsByVariant[s.variant] || 0) + 1;
@@ -179,6 +192,7 @@ async function main() {
       const want = species(s.name_en);
       const ok = list.filter((p) => !want || norm(p.name).includes(want));
       if (!ok.length) { if (list.length) rep.nameMismatch.push(`${s.slot_id} vs ${list[0].name}`); continue; }
+      addId(ids, s.slot_id, s.variant, ok);
       const vals = [...new Set(ok.map((p) => priceFor(g.market.get(p.productId), s.variant)).filter((v) => v > 0))];
       if (vals.length !== 1) {
         if (vals.length > 1) { rep.ambiguous++; if (rep.ambiguousEg.length < 30) rep.ambiguousEg.push(ok.map((p) => p.name).join(' | ')); }
@@ -191,11 +205,12 @@ async function main() {
     const count = Object.keys(prices).length;
     if (!count) continue;
     const file = fileOf(code);
-    fs.writeFileSync(path.join(dir, `${file}.json`), JSON.stringify({ set: id, day, currency: 'USD', source: index.source, group: gid, prices }));
+    fs.writeFileSync(path.join(dir, `${file}.json`), JSON.stringify({ set: id, day, currency: 'USD', source: index.source, group: gid, prices, ids: cleanIds(ids) }));
+    rep.ids = (rep.ids || 0) + Object.keys(cleanIds(ids)).length;
     index.sets[id] = { file, count };
   }
   fs.writeFileSync(path.join(dir, 'index.json'), JSON.stringify(index));
-  console.log(`Japanese prices: ${Object.keys(index.sets).length} sets, ${rep.priced} of ${rep.slots} pockets priced, ${requests} requests`);
+  console.log(`Japanese prices: ${Object.keys(index.sets).length} sets, ${rep.priced} of ${rep.slots} pockets priced, ${rep.ids || 0} cards with a product id, ${requests} requests`);
   if (REPORT) {
     console.log('no TCGplayer set:', rep.noGroup.join(' '));
     console.log('name mismatches:', rep.nameMismatch.length, JSON.stringify(rep.nameMismatch.slice(0, 40)));
@@ -207,4 +222,4 @@ async function main() {
 if (require.main === module) {
   main().catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { kindOf, numberOf, priceFor, fileOf, norm, species };
+module.exports = { kindOf, numberOf, priceFor, fileOf, norm, species, addId, cleanIds };

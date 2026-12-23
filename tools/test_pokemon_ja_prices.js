@@ -2,7 +2,7 @@
 // Checks for tools/build_pokemon_ja_prices.js (how TCGplayer's Japanese
 // products join the app's Japanese cards). Run: node tools/test_pokemon_ja_prices.js
 const assert = require('assert');
-const { kindOf, numberOf, priceFor, fileOf, species } = require('./build_pokemon_ja_prices.js');
+const { kindOf, numberOf, priceFor, fileOf, species, addId, cleanIds } = require('./build_pokemon_ja_prices.js');
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log(`ok - ${name}`); };
@@ -48,5 +48,16 @@ ok('file names', () => {
   assert.strictEqual(fileOf('SV2a'), 'SV2a');
   assert.strictEqual(fileOf('M-P'), 'M-P');
   assert.strictEqual(fileOf('SM1+'), 'SM1_');
+});
+ok('product ids for slab prices', () => {
+  const ids = {};
+  addId(ids, 'ja:SV8a-217::holo', 'holo', [{ productId: 602681 }]);
+  addId(ids, 'ja:SV8a-001::normal', 'normal', [{ productId: 5 }]);
+  addId(ids, 'ja:SV8a-001::holo', 'holo', [{ productId: 5 }]);
+  addId(ids, 'ja:SV8a-001::reverse', 'reverse', [{ productId: 9 }]);
+  addId(ids, 'ja:SV8a-002::normal', 'normal', [{ productId: 6 }, { productId: 7 }]);
+  addId(ids, 'ja:SV8a-003::normal', 'normal', [{ productId: 8 }]);
+  addId(ids, 'ja:SV8a-003::holo', 'holo', [{ productId: 9 }]);
+  assert.deepStrictEqual(cleanIds(ids), { 'ja:SV8a-217': 602681, 'ja:SV8a-001': 5 });
 });
 console.log(`${n} checks passed`);
