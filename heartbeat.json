@@ -1,0 +1,35 @@
+{
+    "at":  "2026-12-26T20:41:58Z",
+    "lastOk":  "2026-12-26T20:41:58Z",
+    "status":  "nothing new",
+    "alerts":  [
+                   "English source (CDEngineer/pokemon-tcg-data) has had no new data for 35 days - check it is still kept up"
+               ],
+    "en":  {
+               "changed":  false,
+               "addedCards":  0
+           },
+    "ja":  {
+               "changed":  false,
+               "addedCards":  0
+           },
+    "sources":  [
+                    {
+                        "name":  "English",
+                        "last":  "2026-11-22T04:28:41Z",
+                        "days":  35
+                    },
+                    {
+                        "name":  "Japanese",
+                        "last":  "2026-12-22T18:46:29Z",
+                        "days":  4
+                    }
+                ],
+    "backup":  {
+                   "at":  "2026-12-26T03:50:02.000Z",
+                   "ok":  true,
+                   "lastGood":  "2026-12-26T03:50:02.000Z",
+                   "copies":  1,
+                   "needsLook":  false
+               }
+}
