@@ -25,7 +25,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { TCGPLAYER_KEY } = require('./pokemon_match');
+const { TCGPLAYER_KEY, PATTERN_VARIANTS } = require('./pokemon_match');
 
 const args = process.argv.slice(2);
 const outIdx = args.indexOf('--out');
@@ -78,6 +78,22 @@ function tcgplayerPrices(rows) {
     if (b) out[key] = b;
   }
   return Object.keys(out).length ? out : undefined;
+}
+
+/**
+ * The pattern printings of one card, under the app's own names; 'energy' (Ascended Heroes) is the card's reverse holo
+ * when the ordinary product has none. Apps from before 28 Dec 2026 skip names they do not know.
+ */
+function patternPrices(pat, rowsOf, plain) {
+  const out = {};
+  for (const [k, pid] of Object.entries(pat || {})) {
+    const p = tcgplayerPrices(rowsOf(pid));
+    const b = p && (p.holofoil || p.reverseHolofoil || p.normal);
+    if (!b) continue;
+    if (PATTERN_VARIANTS.includes(k)) out[k] = b;
+    else if (k === 'energy' && !(plain && plain.reverseHolofoil)) out.reverseHolofoil = b;
+  }
+  return out;
 }
 
 // ---- the old source, kept only as a fallback until it switches off --------
@@ -164,7 +180,8 @@ async function main() {
       const m = map.cards[id] || {};
       const o = { id };
       const tp = m.tp && tcgplayerPrices(tpRows.get(m.tp));
-      if (tp) o.tcgplayer = { prices: tp };
+      const all = { ...(tp || {}), ...patternPrices(m.pat, (pid) => tpRows.get(pid), tp) };
+      if (Object.keys(all).length) o.tcgplayer = { prices: all };
       const cmRow = m.cm > 0 ? cmGuide.get(m.cm) : null;
       const cm = cmRow && cardmarketPrices(cmRow);
       if (cm) o.cardmarket = { url: prevUrls.get(id), prices: cm };
@@ -186,4 +203,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });
-module.exports = { cardmarketPrices, tcgplayerPrices };
+module.exports = { cardmarketPrices, tcgplayerPrices, patternPrices };

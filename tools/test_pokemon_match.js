@@ -76,6 +76,15 @@ t('price shapes match what the app reads', () => {
     { subTypeName: 'Weird', marketPrice: 1 },
   ]);
   assert.deepStrictEqual(tp, { normal: { low: 1, mid: 2, high: 3, market: 1.5 }, reverseHolofoil: { low: 2, high: 9, market: 4 } });
+  // Pattern printings (28 Dec 2026)
+  const M2 = require('./pokemon_match'); const { patternPrices } = require('./build_pokemon_prices');
+  assert.strictEqual(M2.productPattern({ name: 'Klink (Poke Ball Pattern)' }), 'pokeBall');
+  assert.strictEqual(M2.productPattern({ name: "Erika's Oddish (Energy Symbol Pattern)" }), 'energy');
+  assert.strictEqual(M2.productPattern({ name: "Professor's Research [Professor Oak]" }), null);
+  assert.strictEqual(M2.productPattern({ name: 'Charizard ex (Secret)' }), null);
+  const rows = { 1: [{ subTypeName: 'Holofoil', marketPrice: 6 }], 2: [{ subTypeName: 'Reverse Holofoil', marketPrice: 0.3 }] };
+  assert.deepStrictEqual(patternPrices({ masterBall: 1, energy: 2 }, (p) => rows[p], { normal: {} }), { masterBall: { market: 6 }, reverseHolofoil: { market: 0.3 } });
+  assert.deepStrictEqual(patternPrices({ energy: 2 }, (p) => rows[p], { reverseHolofoil: { market: 1 } }), {});
   assert.strictEqual(tcgplayerPrices([]), undefined);
 });
 

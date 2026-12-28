@@ -194,6 +194,23 @@ function productCardName(p) {
   return String(p.name || '').replace(/\s*-\s*[A-Z]*\d+[A-Z]*\/\d+.*$/i, '').replace(/\s*\(.*\)\s*$/, '').trim();
 }
 
+/**
+ * Reverse holos printed with a pattern (28 Dec 2026): each is a TCGplayer product of its own, named like the card
+ * plus "(Poke Ball Pattern)". The app's own printing names (binder-tcg patterns.js); 'energy' is what the app calls
+ * the card's reverse holo in Ascended Heroes, where no plain one exists.
+ */
+const PATTERN_TAG = {
+  'poke ball pattern': 'pokeBall', 'master ball pattern': 'masterBall', 'poke ball': 'pokeBall', 'master ball': 'masterBall',
+  'friend ball': 'friendBall', 'love ball': 'loveBall', 'quick ball': 'quickBall', 'dusk ball': 'duskBall',
+  'team rocket': 'teamRocket', 'energy symbol pattern': 'energy',
+};
+const PATTERN_VARIANTS = ['pokeBall', 'friendBall', 'loveBall', 'quickBall', 'duskBall', 'teamRocket', 'masterBall'];
+/** "Klink (Poke Ball Pattern)" -> 'pokeBall'; null for the ordinary card. */
+function productPattern(p) {
+  const m = /\(([^()]*)\)\s*(?:-\s*\S+\/\S+)?\s*$/.exec(String((p && p.name) || ''));
+  return (m && PATTERN_TAG[m[1].trim().toLowerCase()]) || null;
+}
+
 /** tcgcsv subTypeName -> the pokemontcg.io price key the app reads. */
 const TCGPLAYER_KEY = {
   'Normal': 'normal',
@@ -209,5 +226,6 @@ const TCGPLAYER_KEY = {
 module.exports = {
   normName, normNum, namesCompatible, tcgdexIdGuesses, matchTcgdexSets, matchCard,
   groupBaseName, groupNames, matchTcgcsvGroups, productNumber, productCardName, TCGPLAYER_KEY,
+  productPattern, PATTERN_VARIANTS,
   TCGDEX_SET_OVERRIDES, TCGCSV_GROUP_OVERRIDES,
 };

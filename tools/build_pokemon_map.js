@@ -79,7 +79,7 @@ async function main() {
   for (const gid of new Set(Object.values(tpGroupOf).filter(Boolean))) {
     const j = await getJson(`https://tcgcsv.com/tcgplayer/3/${gid}/products`);
     products.set(gid, ((j && j.results) || [])
-      .map((p) => ({ productId: p.productId, number: M.productNumber(p), name: M.productCardName(p) }))
+      .map((p) => ({ productId: p.productId, number: M.productNumber(p), name: M.productCardName(p), pattern: M.productPattern(p) }))
       .filter((p) => p.number));
     await sleep(120);
   }
@@ -109,7 +109,7 @@ async function main() {
   };
   const tpHit = (c) => {
     const g = tpGroupOf[c.set];
-    const h = g ? M.matchCard(c, products.get(g) || [], (p) => p.number) : null;
+    const h = g ? M.matchCard(c, (products.get(g) || []).filter((p) => !p.pattern), (p) => p.number) : null;
     return h ? { h, key: h.productId, sameNum: M.normNum(h.number) === M.normNum(c.number) } : null;
   };
   const dxKeep = claims(dxHit);
@@ -131,6 +131,12 @@ async function main() {
     }
     const tph = tpKeep.has(c.id) ? tpHit(c) : null;
     if (tph) e.tp = tph.h.productId;
+    // Its pattern printings: { pokeBall: productId, ... }, by the same number and name.
+    const g = tpGroupOf[c.set];
+    for (const p of (g && products.get(g)) || []) {
+      if (!p.pattern || M.normNum(p.number) !== M.normNum(c.number) || !M.namesCompatible(c.name, p.name)) continue;
+      (e.pat = e.pat || {})[p.pattern] = p.productId;
+    }
     cards[c.id] = e;
   }
 
@@ -160,7 +166,7 @@ async function main() {
   const n = ourCards.length;
   const count = (f) => Object.values(cards).filter(f).length;
   console.log(`Pokémon map: ${n} cards | TCGdex ${count((e) => e.dx)} | pictures ${count((e) => e.img)} | ` +
-    `Cardmarket ${count((e) => e.cm > 0)} | TCGplayer ${count((e) => e.tp)} | lookups this run ${done}, left ${Math.max(0, lookups.length - MAX_LOOKUPS)}`);
+    `Cardmarket ${count((e) => e.cm > 0)} | TCGplayer ${count((e) => e.tp)} | patterns ${Object.values(cards).reduce((a, e) => a + Object.keys(e.pat || {}).length, 0)} | lookups this run ${done}, left ${Math.max(0, lookups.length - MAX_LOOKUPS)}`);
   if (REPORT) {
     const noSet = (m) => ourSets.filter((s) => !m[s.id]).map((s) => s.id);
     console.log('sets without TCGdex:', noSet(dxSetOf).join(' ') || '-');

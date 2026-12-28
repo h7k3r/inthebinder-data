@@ -39,7 +39,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { TCGPLAYER_KEY } = require('./pokemon_match');
+const { TCGPLAYER_KEY, PATTERN_VARIANTS } = require('./pokemon_match');
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -59,6 +59,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const APP_VARIANT = {
   normal: 'normal', holofoil: 'holo', reverseHolofoil: 'reverse',
   '1stEditionHolofoil': 'firstEditionHolo', '1stEditionNormal': 'firstEdition', unlimitedHolofoil: 'holo',
+  ...Object.fromEntries(PATTERN_VARIANTS.map((k) => [k, k])), // patterns keep the app's own name
 };
 
 function readJson(p, fallback) { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return fallback; } }
@@ -105,6 +106,11 @@ function loadIndex(only = ONLY) {
     if (only.length && !only.includes(setOf.get(id))) continue;
     if (!byProduct.has(m.tp)) byProduct.set(m.tp, []);
     byProduct.get(m.tp).push(id);
+    // A pattern printing is a product of its own: "cardId|pokeBall".
+    for (const [k, pid] of Object.entries(m.pat || {})) {
+      if (!byProduct.has(pid)) byProduct.set(pid, []);
+      byProduct.get(pid).push(`${id}|${k === 'energy' ? 'reverse' : k}`);
+    }
   }
   const groups = new Set();
   for (const [s, v] of Object.entries(map.sets || {})) if (v && v.tp && (!only.length || only.includes(s))) groups.add(String(v.tp));
@@ -120,7 +126,7 @@ function pricesFromRows(rows, byProduct) {
     const key = ids && APP_VARIANT[TCGPLAYER_KEY[r.subTypeName]];
     const v = key && price(r);
     if (v == null) continue;
-    for (const id of ids) if (!out.has(`${id}|${key}`)) out.set(`${id}|${key}`, v);
+    for (const id of ids) { const k = id.includes('|') ? id : `${id}|${key}`; if (!out.has(k)) out.set(k, v); }
   }
   return out;
 }
