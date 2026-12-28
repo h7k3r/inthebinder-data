@@ -79,7 +79,7 @@ async function main() {
   for (const gid of new Set(Object.values(tpGroupOf).filter(Boolean))) {
     const j = await getJson(`https://tcgcsv.com/tcgplayer/3/${gid}/products`);
     products.set(gid, ((j && j.results) || [])
-      .map((p) => ({ productId: p.productId, number: M.productNumber(p), name: M.productCardName(p), pattern: M.productPattern(p) }))
+      .map((p) => ({ productId: p.productId, number: M.productNumber(p), name: M.productCardName(p), pattern: M.productPattern(p), extra: M.productExtra(p) }))
       .filter((p) => p.number));
     await sleep(120);
   }

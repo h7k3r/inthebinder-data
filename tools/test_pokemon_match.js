@@ -88,4 +88,18 @@ t('price shapes match what the app reads', () => {
   assert.strictEqual(tcgplayerPrices([]), undefined);
 });
 
+t('the ordinary card before its twin; energies; the app\'s own printing names', () => {
+  const pr = (name, number) => { const p = { name, extendedData: [{ name: 'Number', value: number }] }; return { productId: name, number: M.productNumber(p), name: M.productCardName(p), extra: M.productExtra(p) }; };
+  const list = [pr('Basic Grass Energy (Cosmos Holo)', '001'), pr('Basic Grass Energy - 001', '001'), pr('Eevee - 173 (Pokemon Center Exclusive)', '173'), pr('Eevee - 173', '173'), pr('Flareon - 167 (Cosmos Holo)', '167')];
+  const hit = (number, name) => M.matchCard({ number, name }, list, (p) => p.number).productId;
+  assert.strictEqual(hit('1', 'Basic Grass Energy'), 'Basic Grass Energy - 001');
+  assert.strictEqual(hit('173', 'Eevee'), 'Eevee - 173');
+  assert.strictEqual(hit('167', 'Flareon'), 'Flareon - 167 (Cosmos Holo)');
+  assert(M.namesCompatible('Basic Grass Energy', 'Grass Energy') && !M.namesCompatible('Basic Grass Energy', 'Fire Energy'));
+  assert.deepStrictEqual(M.slotPrices('mcd19-1', { holofoil: { market: 2 } }), { normal: { market: 2 } });
+  assert.deepStrictEqual(M.slotPrices('xy12-110', { normal: { market: 9 } }), { holofoil: { market: 9 } });
+  assert.deepStrictEqual(M.slotPrices('sv1-1', { holofoil: { market: 2 } }), { holofoil: { market: 2 } });
+  assert.deepStrictEqual(M.slotSeries('mcd19-1', { holo: [1, 2, null], normal: [null, null, 3] }), { normal: [1, 2, 3] });
+});
+
 console.log(`${n} groups of checks passed`);

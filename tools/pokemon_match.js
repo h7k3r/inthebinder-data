@@ -11,6 +11,7 @@ function normName(s) {
     .toLowerCase()
     .replace(/&/g, 'and')
     .replace(/pokemon/g, '')
+    .replace(/^\s*basic (?=\w+ energy\b)/, '') // 'Basic Grass Energy' is TCGdex's 'Grass Energy'
     .replace(/[^a-z0-9]/g, '');
 }
 
@@ -108,7 +109,9 @@ function matchCard(card, candidates, numberOf = (c) => c.localId) {
   if (named.length === 1) return named[0];
   if (named.length > 1) {
     const exact = named.filter((c) => normName(c.name) === normName(card.name));
-    return exact.length >= 1 ? exact[0] : named[0];
+    const list = exact.length ? exact : named;
+    // The ordinary card before its "(Cosmos Holo)", "(Pokemon Center Exclusive)" or "[Staff]" twin (28 Dec 2026).
+    return list.find((c) => !c.extra) || list[0];
   }
   const byName = candidates.filter((c) => normName(c.name) === normName(card.name));
   return byName.length === 1 ? byName[0] : null;
@@ -191,7 +194,36 @@ function productNumber(p) {
 
 /** 'Charizard - 4/102 (Shadowless)' -> 'Charizard' */
 function productCardName(p) {
-  return String(p.name || '').replace(/\s*-\s*[A-Z]*\d+[A-Z]*\/\d+.*$/i, '').replace(/\s*\(.*\)\s*$/, '').trim();
+  return String(p.name || '').replace(/\s*-\s*[A-Z]*\d+[A-Z]*\/\d+.*$/i, '').replace(/\s*\(.*\)\s*$/, '').replace(/\s*-\s*0\d\d$/, '').trim();
+}
+/** A second product of the same card: a stamp, a shop's own print, a promo foil. */
+const productExtra = (p) => /[([](cosmos|cracked ice|pokemon center|staff|winner|.*stamp|.*exclusive)[^)\]]*[)\]]/i.test(String((p && p.name) || ''));
+
+/**
+ * Cards the app files under a printing name that is not TCGplayer's (28 Dec 2026): McDonald's holos are
+ * "mcd19-1::normal" on every phone, and an owned card points at that id, so the price goes under the app's name.
+ * tools/slot_prices.json: { cardId: [TCGplayer key, the key the app reads] }, written from binder-tcg pattern_slots.json.
+ */
+const SLOT_PRICES = require('./slot_prices.json');
+const VARIANT_OF = { normal: 'normal', holofoil: 'holo', reverseHolofoil: 'reverse' };
+/** { holofoil: x } -> { normal: x }. Nothing changes for a card without a price under the true name. */
+function slotPrices(id, prices) {
+  const m = SLOT_PRICES[id];
+  if (!m || !prices || prices[m[0]] == null) return prices;
+  const out = { ...prices, [m[1]]: prices[m[0]] };
+  delete out[m[0]];
+  return out;
+}
+/** The same for a history table's series ({ holo: [...] } -> { normal: [...] }); points already there stay. */
+function slotSeries(id, vs) {
+  const m = SLOT_PRICES[id];
+  if (!m || !vs) return vs;
+  const [from, to] = m.map((k) => VARIANT_OF[k]);
+  if (!vs[from]) return vs;
+  const old = vs[to] || [];
+  const out = { ...vs, [to]: vs[from].map((x, i) => (x != null ? x : old[i] != null ? old[i] : null)) };
+  delete out[from];
+  return out;
 }
 
 /**
@@ -226,6 +258,6 @@ const TCGPLAYER_KEY = {
 module.exports = {
   normName, normNum, namesCompatible, tcgdexIdGuesses, matchTcgdexSets, matchCard,
   groupBaseName, groupNames, matchTcgcsvGroups, productNumber, productCardName, TCGPLAYER_KEY,
-  productPattern, PATTERN_VARIANTS,
+  productPattern, PATTERN_VARIANTS, productExtra, SLOT_PRICES, slotPrices, slotSeries,
   TCGDEX_SET_OVERRIDES, TCGCSV_GROUP_OVERRIDES,
 };

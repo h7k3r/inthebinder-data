@@ -27,6 +27,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { slotSeries } = require('./pokemon_match');
 
 const ymd = (d) => d.toISOString().slice(0, 10);
 const addDays = (s, n) => { const d = new Date(`${s}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return ymd(d); };
@@ -183,6 +184,7 @@ async function main() {
   let files = 0, series = 0;
   for (const [s, t0] of tables) {
     const t = trim(t0, keep);
+    for (const id of Object.keys(t.cards)) t.cards[id] = slotSeries(id, t.cards[id]); // days written under TCGplayer's name before 28 Dec 2026
     const file = path.join(dir, `${s}.json`);
     const n = Object.values(t.cards).reduce((a, vs) => a + Object.keys(vs).length, 0);
     if (!n) { if (fs.existsSync(file)) fs.rmSync(file); continue; }

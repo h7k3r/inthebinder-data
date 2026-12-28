@@ -39,7 +39,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { execFileSync } = require('child_process');
-const { TCGPLAYER_KEY, PATTERN_VARIANTS } = require('./pokemon_match');
+const { TCGPLAYER_KEY, PATTERN_VARIANTS, slotSeries } = require('./pokemon_match');
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -159,7 +159,7 @@ function writeTables(tables) {
         while (arr.length < t.days.length) arr.push(null);
         if (!arr.some((x) => x != null)) delete vs[v]; else series++;
       }
-      if (!Object.keys(vs).length) delete t.cards[id]; else any = true;
+      if (!Object.keys(vs).length) delete t.cards[id]; else { t.cards[id] = slotSeries(id, vs); any = true; }
     }
     if (!any) continue;
     const first = t.days.find((d, i) => Object.values(t.cards).some((vs) => Object.values(vs).some((a) => a[i] != null)));

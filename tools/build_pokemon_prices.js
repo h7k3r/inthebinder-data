@@ -25,7 +25,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { TCGPLAYER_KEY, PATTERN_VARIANTS } = require('./pokemon_match');
+const { TCGPLAYER_KEY, PATTERN_VARIANTS, slotPrices } = require('./pokemon_match');
 
 const args = process.argv.slice(2);
 const outIdx = args.indexOf('--out');
@@ -180,7 +180,7 @@ async function main() {
       const m = map.cards[id] || {};
       const o = { id };
       const tp = m.tp && tcgplayerPrices(tpRows.get(m.tp));
-      const all = { ...(tp || {}), ...patternPrices(m.pat, (pid) => tpRows.get(pid), tp) };
+      const all = slotPrices(id, { ...(tp || {}), ...patternPrices(m.pat, (pid) => tpRows.get(pid), tp) });
       if (Object.keys(all).length) o.tcgplayer = { prices: all };
       const cmRow = m.cm > 0 ? cmGuide.get(m.cm) : null;
       const cm = cmRow && cardmarketPrices(cmRow);
