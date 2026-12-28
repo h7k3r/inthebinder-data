@@ -61,3 +61,12 @@ ok('product ids for slab prices', () => {
   assert.deepStrictEqual(cleanIds(ids), { 'ja:SV8a-217': 602681, 'ja:SV8a-001': 5 });
 });
 console.log(`${n} checks passed`);
+// 28 Dec 2026: Master Ball has its own pocket; Terastal Festival's reverses are "(Mirror Foil)"; MEGA Dream ex's reverse is the Energy pattern.
+{
+  const J = require('./build_pokemon_ja_prices'); const a = require('assert');
+  a.strictEqual(J.kindOf('Budew (Mirror Foil)'), 'mirror'); a.strictEqual(J.kindOf('Budew (Master Ball Pattern)'), 'other');
+  const c = { '': ['p'], mirror: [], ball: ['b'], pat: { pokeBall: ['b'], masterBall: ['m'] } };
+  a.deepStrictEqual(['normal', 'holo', 'reverse', 'masterBall', 'duskBall'].map((v) => J.productsFor(v, c)), [['p'], ['p'], ['b'], ['m'], []]);
+  a.deepStrictEqual(J.productsFor('reverse', { ...c, pat: { pokeBall: ['b'], energy: ['e'] } }), ['e']); a.deepStrictEqual(J.productsFor('reverse', { ...c, mirror: ['x'] }), ['x']);
+  console.log('japanese pattern pockets ok');
+}

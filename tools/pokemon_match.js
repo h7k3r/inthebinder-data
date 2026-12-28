@@ -234,7 +234,8 @@ function slotSeries(id, vs) {
 const PATTERN_TAG = {
   'poke ball pattern': 'pokeBall', 'master ball pattern': 'masterBall', 'poke ball': 'pokeBall', 'master ball': 'masterBall',
   'friend ball': 'friendBall', 'love ball': 'loveBall', 'quick ball': 'quickBall', 'dusk ball': 'duskBall',
-  'team rocket': 'teamRocket', 'energy symbol pattern': 'energy',
+  'team rocket': 'teamRocket', 'team rocket pattern': 'teamRocket', 'friend ball pattern': 'friendBall', 'love ball pattern': 'loveBall',
+  'quick ball pattern': 'quickBall', 'dusk ball pattern': 'duskBall', 'energy symbol pattern': 'energy',
 };
 const PATTERN_VARIANTS = ['pokeBall', 'friendBall', 'loveBall', 'quickBall', 'duskBall', 'teamRocket', 'masterBall'];
 /** "Klink (Poke Ball Pattern)" -> 'pokeBall'; null for the ordinary card. */

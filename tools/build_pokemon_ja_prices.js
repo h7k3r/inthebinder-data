@@ -20,8 +20,9 @@
  *           reverse: the "(Mirror Holofoil)" product, else "(Mirror)", else
  *           "(Poke Ball Pattern)" (the reverse of Japanese Scarlet & Violet
  *           special sets).
- * Other special printings (Master Ball Pattern, stamps, ...) are left out:
- * the app has no pocket for them. Nothing is guessed: a card that does not
+ *   pattern pockets (28 Dec 2026: Master Ball; in MEGA Dream ex also the ball and
+ *           Team Rocket patterns, whose "reverse" pocket is the Energy pattern).
+ * Other special printings (stamps, ...) are left out: the app has no pocket for them. Nothing is guessed: a card that does not
  * join has no price, and only TCGplayer's market price (from sales) is used.
  *
  * Writes <out>/pokemon-ja/<FILE>.json  { set, day, currency, source, group, prices: { slotId: usd }, ids: { cardId: productId } }
@@ -35,6 +36,7 @@
  * about 2 requests per matched set (~350 a day).
  */
 const fs = require('fs');
+const { productPattern, PATTERN_VARIANTS } = require('./pokemon_match');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
@@ -99,7 +101,7 @@ function kindOf(name) {
   const tags = (String(name).match(/\(([^)]*)\)/g) || []).map((t) => t.slice(1, -1).trim().toLowerCase());
   const special = tags.filter((t) => PRINTING_TAG.test(t));
   if (!special.length) return '';
-  if (special.length === 1 && /^mirror( holofoil)?$/.test(special[0])) return 'mirror';
+  if (special.length === 1 && /^mirror( holofoil| foil| holo)?$/.test(special[0])) return 'mirror';
   if (special.length === 1 && /^[a-zé' ]+ ball pattern$/.test(special[0]) && !/master/.test(special[0])) return 'ball';
   return 'other';
 }
@@ -112,6 +114,13 @@ const species = (s) => {
   const words = String(s || '').replace(/\s+(ex|EX|GX|V|VMAX|VSTAR|V-UNION|BREAK|LV\.?X|Prime|LEGEND|Star|δ)$/, '').trim().split(/\s+/);
   return norm(words[words.length - 1]);
 };
+
+/** The products of one pocket. c: one number of groupData. */
+function productsFor(variant, c) {
+  if (variant === 'reverse') return c.mirror.length ? c.mirror : c.pat.energy ? c.pat.energy : c.ball;
+  if (PATTERN_VARIANTS.includes(variant)) return c.pat[variant] || [];
+  return c[''];
+}
 
 /** One TCGplayer set: number -> { plain: [product], mirror: [...], pokeball: [...] } and productId -> market. */
 async function groupData(gid) {
@@ -127,9 +136,12 @@ async function groupData(gid) {
     const n = numberOf(p);
     if (n == null) continue;
     const k = kindOf(p.name);
-    if (k === 'other') continue;
-    if (!byNum.has(n)) byNum.set(n, { '': [], mirror: [], ball: [] });
-    byNum.get(n)[k].push(p);
+    const pat = productPattern(p);
+    if (k === 'other' && !pat) continue;
+    if (!byNum.has(n)) byNum.set(n, { '': [], mirror: [], ball: [], pat: {} });
+    const c = byNum.get(n);
+    if (pat) (c.pat[pat] = c.pat[pat] || []).push(p);
+    if (k !== 'other') c[k].push(p);
   }
   return { byNum, market };
 }
@@ -187,7 +199,7 @@ async function main() {
       rep.slotsByVariant[s.variant] = (rep.slotsByVariant[s.variant] || 0) + 1;
       const cands = s.number_int != null ? g.byNum.get(s.number_int) : null;
       if (!cands) continue;
-      const list = s.variant === 'reverse' ? (cands.mirror.length ? cands.mirror : cands.ball) : cands[''];
+      const list = productsFor(s.variant, cands);
       // The English name must agree when we have one (the species: 'Venusaur' for 'Venusaur ex').
       const want = species(s.name_en);
       const ok = list.filter((p) => !want || norm(p.name).includes(want));
@@ -222,4 +234,4 @@ async function main() {
 if (require.main === module) {
   main().catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { kindOf, numberOf, priceFor, fileOf, norm, species, addId, cleanIds };
+module.exports = { productsFor, kindOf, numberOf, priceFor, fileOf, norm, species, addId, cleanIds };
