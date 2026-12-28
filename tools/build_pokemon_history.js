@@ -147,11 +147,22 @@ function addDay(tables, day, prices, setOf) {
   }
 }
 
+/**
+ * Weeks a rebuild would lose: more than two of the days already in the file that the new table does not have.
+ * 28 Dec 2026: tcgcsv stopped answering after 43 of 151 archives and the rebuild replaced every chart with those 43.
+ */
+function wouldShorten(oldDays, newDays) {
+  const have = new Set(newDays || []);
+  return (oldDays || []).filter((d) => !have.has(d)).length > 2;
+}
+
 function writeTables(tables) {
   const dir = path.join(OUT, 'pokemon', 'history');
   fs.mkdirSync(dir, { recursive: true });
   let files = 0, series = 0;
   for (const [set, t] of tables) {
+    const now = readJson(path.join(dir, `${set}.json`), null);
+    if (now && wouldShorten(now.days, t.days)) { console.log(`${set}: kept, the new table lacks weeks it has`); continue; }
     // Pad every series to the full length; drop cards never priced.
     let any = false;
     for (const [id, vs] of Object.entries(t.cards)) {
@@ -177,11 +188,18 @@ async function backfill() {
   const today = ymd(new Date());
   const days = [];
   for (let d = FROM; d <= today; d = addDays(d, STEP)) days.push(d);
+  let missed = 0;
   for (const day of days) {
     const file = path.join(CACHE, `prices-${day}.ppmd.7z`);
     let have = fs.existsSync(file) && fs.statSync(file).size > 0;
     if (!have) have = await download(`https://tcgcsv.com/archive/tcgplayer/prices-${day}.ppmd.7z`, file).catch(() => false);
-    if (!have) { console.log(`${day}: no archive`); continue; }
+    if (!have) {
+      console.log(`${day}: no archive`);
+      // The site has stopped answering: no more asking today, and nothing is written.
+      if (++missed >= 4) { console.log('Four archives in a row missing: stopped, the history stays as it was.'); return; }
+      continue;
+    }
+    missed = 0;
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tcgh-'));
     try {
       execFileSync(z, ['x', file, `-o${tmp}`, `-ir!${day}${path.sep}3${path.sep}*`, '-y'], { stdio: 'ignore' });
@@ -380,4 +398,4 @@ async function topUp() {
 
 if (require.main === module) (NEW_SETS ? newSets() : FILL ? fill() : BACKFILL ? backfill() : topUp()).catch((e) => { console.error(e); process.exitCode = 1; });
 // loadIndex, sevenZip and archiveDay are also used by build_pokemon_daily.js (20 Dec 2026).
-module.exports = { pricesFromRows, APP_VARIANT, newSets, loadIndex, sevenZip, archiveDay };
+module.exports = { wouldShorten, pricesFromRows, APP_VARIANT, newSets, loadIndex, sevenZip, archiveDay };

@@ -65,3 +65,9 @@ assert.deepStrictEqual([...now.get('a')], [['a-1|holo', 5.13], ['a-1|reverse', 2
 fs.rmSync(dir, { recursive: true, force: true });
 
 console.log('pokemon daily ok');
+// A rebuild cut short never replaces a longer chart (28 Dec 2026).
+{
+  const { wouldShorten } = require('./build_pokemon_history'); const a = require('assert'); const d = ['1', '2', '3', '4', '5'];
+  a.ok(wouldShorten(d, ['1', '2']) && !wouldShorten(d, d) && !wouldShorten(d, ['1', '2', '3', '4', '6']) && !wouldShorten(null, d));
+  console.log('a short rebuild is refused');
+}
