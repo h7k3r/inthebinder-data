@@ -1,12 +1,12 @@
 {
   "format": 1,
-  "version": "2026-12-28T22:35:06Z",
+  "version": "2026-12-29T02:28:00Z",
   "sets": 181,
   "cards": 21014,
   "source": "github.com/PokemonTCG/pokemon-tcg-data@8b4e387930ead7be6595b4d4c59b7ba7a3a79f08 + extra_sets/mcd23.json + extra_sets/mcd24.json + extra_sets/me55.json + extra_sets/me55c.json + extra_sets/mee.json + extra_sets/mep.json + auto 2026-11-06 (me6) + auto 2026-11-18 (mep) + auto 2026-12-07 (1632 artists)",
   "db": {
-    "path": "v/2026-12-28T22-35-06Z/pokecard.db",
-    "sha256": "8dc0dc68bca9c030c2a3bdffcaf1e2dff76bc71bcc7bdbd6952c5f5a586b1876",
+    "path": "v/2026-12-29T02-28-00Z/pokecard.db",
+    "sha256": "f8961b2fc910180d4b67afa1616981141536920cc9e601e7873e6127fd5dcec6",
     "bytes": 10711040
   },
   "vision": {
@@ -14,25 +14,25 @@
     "dim": 512,
     "count": 38403,
     "index": {
-      "path": "v/2026-12-28T22-35-06Z/index.bin",
+      "path": "v/2026-12-29T02-28-00Z/index.bin",
       "sha256": "00eb7d35bf4668aff2c99dd0098a46b1ed1f9a3afce7cd7bbeec0b6e5911d001",
       "bytes": 19662336
     },
     "scale": {
-      "path": "v/2026-12-28T22-35-06Z/index_scale.bin",
+      "path": "v/2026-12-29T02-28-00Z/index_scale.bin",
       "sha256": "a8a039ddb5319c56ede34f5de170c1dd8d4bd80c961337f7417e8091f506d8bd",
       "bytes": 153612
     },
     "ids": {
-      "path": "v/2026-12-28T22-35-06Z/index_ids.json",
+      "path": "v/2026-12-29T02-28-00Z/index_ids.json",
       "sha256": "52b160f885a1ce75f95327d3e7a77a4f1f17de7f307c94e4a4be5f35e72a7ca3",
       "bytes": 462183
     }
   },
   "i18n": {
-    "path": "v/2026-12-28T22-35-06Z/pokecard_i18n.db",
-    "sha256": "0b9fbcf6bb4f7a468ffed6c9b25c6edb57805a07e5a4c6d20570f6a62f6e443a",
-    "bytes": 14110720
+    "path": "v/2026-12-29T02-28-00Z/pokecard_i18n.db",
+    "sha256": "418e9b02b24cd9a4e5dd00a94e4c1cefcd2855cd75c8d7f4a659e1c763441d30",
+    "bytes": 17498112
   },
   "news": [
     {
