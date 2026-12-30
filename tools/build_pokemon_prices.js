@@ -96,6 +96,22 @@ function patternPrices(pat, rowsOf, plain) {
   return out;
 }
 
+/**
+ * The special versions of one card (stamped, Prize Pack, cosmos... tools/special_slots.json, 30 Dec 2026), under the
+ * app's own names: { spPrizePackStamp: {...} }. Each is a TCGplayer product of its own, and one sub type of it. Apps
+ * from before skip names they do not know.
+ */
+const SPECIAL = require('./special_slots.json');
+function specialPrices(id, rowsOf, list = SPECIAL.cards) {
+  const out = {};
+  for (const [k, [, , pid, sub]] of Object.entries(list[id] || {})) {
+    const r = (rowsOf(pid) || []).find((x) => x.subTypeName === sub);
+    const b = r && block([['low', r.lowPrice], ['mid', r.midPrice], ['high', r.highPrice], ['market', r.marketPrice], ['directLow', r.directLowPrice]]);
+    if (b) out[k] = b;
+  }
+  return out;
+}
+
 // ---- the old source, kept only as a fallback until it switches off --------
 const PTCG = 'https://api.pokemontcg.io/v2';
 const PTCG_KEY = process.env.POKEMONTCG_API_KEY || '';
@@ -153,6 +169,7 @@ async function main() {
   // TCGplayer via tcgcsv: one request per group the map uses.
   const tpRows = new Map();
   const groups = new Set(setIds.map((s) => map.sets[s] && map.sets[s].tp).filter(Boolean));
+  if (setIds.some((s) => (cardsBySet.get(s) || []).some((id) => SPECIAL.cards[id]))) for (const g of SPECIAL.groups) groups.add(g);
   let groupsOk = 0;
   for (const gid of groups) {
     try {
@@ -181,6 +198,7 @@ async function main() {
       const o = { id };
       const tp = m.tp && tcgplayerPrices(tpRows.get(m.tp));
       const all = slotPrices(id, { ...(tp || {}), ...patternPrices(m.pat, (pid) => tpRows.get(pid), tp) });
+      Object.assign(all, specialPrices(id, (pid) => tpRows.get(pid)));
       if (Object.keys(all).length) o.tcgplayer = { prices: all };
       const cmRow = m.cm > 0 ? cmGuide.get(m.cm) : null;
       const cm = cmRow && cardmarketPrices(cmRow);
@@ -203,4 +221,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e); process.exitCode = 1; });
-module.exports = { cardmarketPrices, tcgplayerPrices, patternPrices };
+module.exports = { cardmarketPrices, tcgplayerPrices, patternPrices, specialPrices };

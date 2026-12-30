@@ -111,7 +111,7 @@ function readToday(dir, setOf, appVariant) {
       const tp = c.tcgplayer && c.tcgplayer.prices;
       if (!set || !tp) continue;
       for (const [tpKey, p] of Object.entries(tp)) {
-        const variant = appVariant[tpKey];
+        const variant = appVariant[tpKey] || (/^sp[A-Z0-9]/.test(tpKey) ? tpKey : null); // special versions keep the app's name
         const v = p && (p.market > 0 ? p.market : p.mid > 0 ? p.mid : null);
         if (!variant || v == null || !(v < 1e6)) continue;
         if (!out.has(set)) out.set(set, new Map());
