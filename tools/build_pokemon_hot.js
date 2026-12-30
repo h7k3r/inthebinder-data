@@ -88,7 +88,8 @@ function readToday(dir) {
       const tp = c.tcgplayer && c.tcgplayer.prices;
       if (tp) {
         for (const [variant, p] of Object.entries(tp)) {
-          if (p && p.market > 0) usd.set(`${c.id}::${variant}`, p.market);
+          if (/^sp[A-Z0-9]/.test(variant)) continue; // special versions: thin sales, and no page in older apps
+        if (p && p.market > 0) usd.set(`${c.id}::${variant}`, p.market);
         }
       }
       const cp = c.cardmarket && c.cardmarket.prices;
